@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto Eternidad - Para Meyiroshira ✨</title>
+    <title>Proyecto Eternidad - Para Meyiroshita ✨</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito:wght@300;400;700&family=Fira+Code:wght@400;700&display=swap');
         
@@ -14,7 +14,6 @@
         
         /* Glassmorphism Cards */
         .card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); padding: 50px; border-radius: 25px; text-align: center; max-width: 850px; width: 90%; box-shadow: 0 15px 50px rgba(0,0,0,0.9); z-index: 10; position: relative; max-height: 85vh; overflow-y: auto; }
-        
         .card::-webkit-scrollbar { width: 6px; }
         .card::-webkit-scrollbar-track { background: transparent; }
         .card::-webkit-scrollbar-thumb { background: rgba(79, 172, 254, 0.5); border-radius: 10px; }
@@ -25,40 +24,58 @@
         button { background: linear-gradient(135deg, #4facfe, #00f2fe); border: none; padding: 18px 40px; border-radius: 30px; color: #fff; font-weight: bold; cursor: pointer; margin-top: 25px; font-size: 18px; transition: all 0.3s; box-shadow: 0 5px 25px rgba(0, 242, 254, 0.3); text-transform: uppercase; letter-spacing: 1px; }
         button:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 35px rgba(0, 242, 254, 0.6); }
         button:active { transform: translateY(2px) scale(0.95); }
+        button:disabled { background: #555; box-shadow: none; cursor: not-allowed; transform: none; }
+
+        /* Inputs Generales */
+        .cyber-input { background: transparent; border: none; border-bottom: 2px solid #4facfe; color: #fff; font-size: 24px; text-align: center; font-family: 'Cinzel', serif; outline: none; width: 250px; letter-spacing: 3px; text-transform: uppercase; margin-top: 20px; transition: 0.3s; }
+        .cyber-input:focus { border-bottom-color: #ff9a9e; }
 
         /* FASE 1: Terminal */
-        .terminal { font-family: 'Fira Code', monospace; text-align: left; background: rgba(0,0,0,0.8); padding: 30px; border-radius: 10px; border: 1px solid #4facfe; width: 100%; height: 300px; overflow-y: hidden; position: relative; }
-        .terminal-text { color: #00ff00; font-size: 16px; line-height: 1.5; text-shadow: 0 0 5px #00ff00; }
+        .terminal { font-family: 'Fira Code', monospace; text-align: left; background: rgba(0,0,0,0.8); padding: 30px; border-radius: 10px; border: 1px solid #4facfe; width: 100%; height: 320px; overflow-y: auto; position: relative; }
+        .terminal-text { color: #00ff00; font-size: 15px; line-height: 1.6; text-shadow: 0 0 5px #00ff00; }
         .terminal-error { color: #ff0044; text-shadow: 0 0 5px #ff0044; }
+        .terminal-highlight { color: #00f2fe; text-shadow: 0 0 5px #00f2fe; font-weight: bold; }
         
         /* FASE 2: Energía */
         .progress-container { width: 100%; height: 40px; background: rgba(255,255,255,0.05); border-radius: 20px; margin: 40px 0; overflow: hidden; border: 2px solid #4facfe; position: relative; box-shadow: inset 0 0 10px rgba(0,0,0,0.8); }
         #energy-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #ff0844, #ffb199, #00f2fe, #4facfe); transition: width 0.1s; box-shadow: 0 0 20px #00f2fe; }
 
-        /* FASE 3: Password */
-        .password-input { background: transparent; border: none; border-bottom: 2px solid #4facfe; color: #fff; font-size: 30px; text-align: center; font-family: 'Cinzel', serif; outline: none; width: 200px; letter-spacing: 5px; text-transform: uppercase; margin-top: 20px; }
-        .password-input:focus { border-bottom-color: #ff9a9e; }
-
-        /* FASE 4: Linterna Oscura */
+        /* FASE 4: Sliders de Sincronización */
+        .slider-group { margin: 25px 0; text-align: left; }
+        .slider-group label { display: block; margin-bottom: 10px; font-family: 'Fira Code', monospace; color: #4facfe; font-size: 16px; }
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 25px; width: 25px; border-radius: 50%; background: #00f2fe; cursor: pointer; margin-top: -10px; box-shadow: 0 0 15px #00f2fe; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: rgba(255,255,255,0.2); border-radius: 5px; }
+        
+        /* FASE 5: Linterna Oscura */
         #darkness-overlay { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 50; transition: opacity 2s; }
-        .flashlight { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle 150px at 50% 50%, transparent 0%, rgba(0,0,0,0.98) 80%, black 100%); pointer-events: none; z-index: 51; }
+        .flashlight { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle 160px at 50% 50%, transparent 0%, rgba(0,0,0,0.98) 80%, black 100%); pointer-events: none; z-index: 51; }
         .hidden-btn { position: absolute; z-index: 49; background: #fff; color: #000; box-shadow: 0 0 50px #fff; }
 
-        /* FASE 5: Ajedrez */
+        /* FASE 6: Memoria (Cartas) */
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 30px; }
+        .memory-card { aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid #4facfe; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 40px; cursor: pointer; transition: transform 0.5s; transform-style: preserve-3d; }
+        .memory-card.flipped { background: rgba(79, 172, 254, 0.2); border-color: #00f2fe; box-shadow: 0 0 15px rgba(0, 242, 254, 0.4); transform: rotateY(180deg); }
+        .memory-card .content { transform: rotateY(180deg); display: none; }
+        .memory-card.flipped .content { display: block; }
+        .memory-card.matched { background: rgba(0, 255, 0, 0.2); border-color: #00ff00; box-shadow: 0 0 15px rgba(0, 255, 0, 0.4); cursor: default; }
+
+        /* FASE 7: Ajedrez */
         .chess-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 30px auto; max-width: 300px; }
         .cell { aspect-ratio: 1; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 50px; cursor: pointer; transition: 0.3s; border: 1px solid rgba(255,255,255,0.2); }
         .cell:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
 
-        /* FASE 6: Recolección */
-        #game-area { position: absolute; width: 100vw; height: 100vh; z-index: 5; }
-        .catch-star { position: absolute; font-size: 40px; cursor: crosshair; filter: drop-shadow(0 0 15px gold); animation: floatStar 4s linear infinite; }
-        @keyframes floatStar { 0% { transform: translateY(110vh) translateX(0) rotate(0deg); } 100% { transform: translateY(-10vh) translateX(100px) rotate(360deg); } }
+        /* FASE 9: Recolección */
+        #game-area { position: absolute; width: 100vw; height: 100vh; z-index: 5; overflow: hidden;}
+        .catch-star { position: absolute; font-size: 45px; cursor: crosshair; filter: drop-shadow(0 0 15px gold); animation: floatStar 4s linear infinite; user-select: none; }
+        @keyframes floatStar { 0% { transform: translateY(110vh) translateX(0) rotate(0deg); } 100% { transform: translateY(-10vh) translateX(150px) rotate(360deg); } }
         #catch-hud { position: absolute; top: 30px; font-size: 28px; font-weight: bold; color: gold; text-shadow: 0 0 10px gold; z-index: 20; }
 
-        /* FASE 7: Final */
-        #core-bg { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle at center, rgba(79, 172, 254, 0.2) 0%, transparent 70%); z-index: 1; pointer-events: none; }
-        #typewriter-text { font-size: 19px; line-height: 2.2; color: #fff; text-align: left; min-height: 50vh; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .cursor { display: inline-block; width: 10px; height: 20px; background: #00f2fe; animation: blink 0.8s infinite; }
+        /* FASE 10: Final */
+        #core-bg { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle at center, rgba(79, 172, 254, 0.15) 0%, transparent 70%); z-index: 1; pointer-events: none; }
+        #typewriter-text { font-size: 20px; line-height: 2; color: #e2e8f0; text-align: left; min-height: 50vh; text-shadow: 0 2px 4px rgba(0,0,0,0.5); padding-right: 15px; }
+        .cursor { display: inline-block; width: 10px; height: 20px; background: #00f2fe; animation: blink 0.8s infinite; margin-left: 5px; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
         /* Partículas de fondo */
         .particle { position: absolute; background: white; border-radius: 50%; pointer-events: none; opacity: 0.3; animation: drift linear infinite; }
@@ -72,11 +89,11 @@
 
     <!-- FASE 1: Terminal Boot -->
     <div id="scene-1" class="scene active">
-        <div class="card" style="max-width: 700px;">
+        <div class="card" style="max-width: 750px;">
             <div class="terminal" id="terminal-screen">
                 <div id="terminal-content"></div>
             </div>
-            <button id="btn-start" class="hidden" onclick="nextScene(2)">Iniciar Secuencia</button>
+            <button id="btn-start" class="hidden" onclick="nextScene(2)">Iniciar Secuencia de Aniversario</button>
         </div>
     </div>
 
@@ -84,9 +101,9 @@
     <div id="scene-2" class="scene hidden">
         <div class="card">
             <h1>El Hiper-Motor</h1>
-            <p>La conexión requiere muchísima energía. Todas esas noches de desvelo, todos esos mensajes, toda esa sincronía debe canalizarse ahora.<br><strong>¡Presiona el núcleo hasta alcanzar el 100%!</strong></p>
+            <p>La conexión requiere muchísima energía. Todas esas noches de desvelo, todos esos mensajes, toda esa sincronía de 2 años debe canalizarse ahora.<br><strong>¡Presiona el núcleo hasta alcanzar el 100%!</strong></p>
             <div class="progress-container"><div id="energy-bar"></div></div>
-            <p id="energy-text" style="font-family: 'Fira Code', monospace; color: #4facfe;">0% ESTABLE</p>
+            <p id="energy-text" style="font-family: 'Fira Code', monospace; color: #4facfe; font-size: 22px; font-weight: bold;">0% ESTABLE</p>
             <button id="btn-spam" onclick="charge()">[ CANALIZAR ENERGÍA ]</button>
         </div>
     </div>
@@ -95,35 +112,69 @@
     <div id="scene-3" class="scene hidden">
         <div class="card">
             <h1>Protocolo de Seguridad</h1>
-            <p>El sistema requiere la clave maestra del universo. El nombre de la persona que le dio sentido a todo este código.</p>
-            <input type="text" class="password-input" id="pwd" maxlength="10" autocomplete="off" oninput="checkPassword()">
-            <p id="pwd-error" style="color: #ff0044; height: 20px; margin-top: 15px; font-weight: bold;"></p>
+            <p>El sistema requiere la clave maestra del universo. El apodo de la persona que le dio sentido a todo este código, la dueña del servidor.</p>
+            <input type="text" class="cyber-input" id="pwd" maxlength="15" autocomplete="off" oninput="checkPassword()">
+            <p id="pwd-error" style="color: #ff0044; height: 20px; margin-top: 15px; font-weight: bold; font-family: 'Fira Code';"></p>
         </div>
     </div>
 
-    <!-- FASE 4: La Oscuridad -->
+    <!-- FASE 4: Sincronización de Hardware -->
     <div id="scene-4" class="scene hidden">
+        <div class="card">
+            <h1>Calibración de Módulos</h1>
+            <p>Los servidores emocionales están desestabilizados. Ajusta los parámetros de nuestra relación al máximo nivel para establecer la conexión perfecta.</p>
+            
+            <div class="slider-group">
+                <label>Nivel de Confianza: <span id="val-1">0</span>%</label>
+                <input type="range" id="slide-1" min="0" max="100" value="0" oninput="checkSliders()">
+            </div>
+            <div class="slider-group">
+                <label>Nivel de Paciencia: <span id="val-2">0</span>%</label>
+                <input type="range" id="slide-2" min="0" max="100" value="0" oninput="checkSliders()">
+            </div>
+            <div class="slider-group">
+                <label>Nivel de Amor: <span id="val-3">0</span>%</label>
+                <input type="range" id="slide-3" min="0" max="100" value="0" oninput="checkSliders()">
+            </div>
+            
+            <button id="btn-sliders" disabled onclick="nextScene(5)">Estabilizar Red</button>
+        </div>
+    </div>
+
+    <!-- FASE 5: La Oscuridad -->
+    <div id="scene-5" class="scene hidden">
         <div id="darkness-overlay">
             <div class="flashlight" id="flashlight"></div>
-            <div id="hidden-light-btn" class="hidden-btn" style="top: 70%; left: 80%; padding: 20px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; width: 80px; height: 80px;" onclick="igniteLight()">🌟</div>
+            <div id="hidden-light-btn" class="hidden-btn" style="padding: 20px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; width: 80px; height: 80px; font-size: 40px;" onclick="igniteLight()">🌟</div>
         </div>
         <div class="card" style="z-index: 60; background: transparent; border: none; box-shadow: none; pointer-events: none;">
-            <h1 style="color: rgba(255,255,255,0.3); text-shadow: none;">Encuentra la Luz</h1>
-            <p style="color: rgba(255,255,255,0.3);">Cuando todo se oscurece, tú eres la única que ilumina mi camino. Mueve tu luz y encuéntrame.</p>
+            <h1 style="color: rgba(255,255,255,0.4); text-shadow: none;">Encuentra la Luz</h1>
+            <p style="color: rgba(255,255,255,0.4);">Cuando los días se oscurecen y todo parece colapsar, tú eres la única que ilumina mi camino. Mueve el cursor y encuéntrame.</p>
         </div>
     </div>
 
-    <!-- FASE 5: Tablero Salvavidas -->
-    <div id="scene-5" class="scene hidden">
+    <!-- FASE 6: Archivos Corruptos (Memoria) -->
+    <div id="scene-6" class="scene hidden">
+        <div class="card">
+            <h1>Desencriptando Recuerdos</h1>
+            <p>El sistema ha fragmentado nuestros mejores momentos. Encuentra los pares coincidentes para restaurar la base de datos de nuestro tiempo juntos.</p>
+            <div class="memory-grid" id="memory-board">
+                <!-- Generado por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FASE 7: Tablero Salvavidas -->
+    <div id="scene-7" class="scene hidden">
         <div class="card">
             <h1>El Movimiento Final</h1>
-            <p>El Rey está acorralado. Solo hay una pieza en todo el tablero capaz de salvarlo y cambiar el destino de la partida.</p>
+            <p>En el tablero de la vida, el Rey está acorralado por los problemas. Solo hay una pieza capaz de defenderlo y cambiar el destino de la partida para siempre.</p>
             <div class="chess-board">
                 <div class="cell" onclick="wrongMove(this)">♙</div>
                 <div class="cell" onclick="wrongMove(this)">♘</div>
                 <div class="cell" onclick="wrongMove(this)">♗</div>
                 <div class="cell" onclick="wrongMove(this)">♖</div>
-                <div class="cell" style="background: rgba(255,0,0,0.2); cursor: default;">♚</div>
+                <div class="cell" style="background: rgba(255,0,0,0.3); cursor: default; border-color: red;">♚</div>
                 <div class="cell" onclick="wrongMove(this)">♟</div>
                 <div class="cell" onclick="correctMove(this)">♕</div>
                 <div class="cell" onclick="wrongMove(this)">♜</div>
@@ -133,38 +184,49 @@
         </div>
     </div>
 
-    <!-- FASE 6: Recolección -->
-    <div id="scene-6" class="scene hidden">
-        <div id="catch-hud">Fragmentos: <span id="fragments">0</span> / 10</div>
+    <!-- FASE 8: Pregunta de Aniversario -->
+    <div id="scene-8" class="scene hidden">
+        <div class="card">
+            <h1>Validación de Cronología</h1>
+            <p>Para comprobar que eres tú, responde a la siguiente pregunta cifrada:</p>
+            <h2 style="color: #ffb199; font-family: 'Fira Code';">¿Cuántos años enteros estamos celebrando en este hito de nuestra historia?</h2>
+            <input type="number" class="cyber-input" id="quiz-ans" oninput="checkQuiz()">
+            <p id="quiz-error" style="color: #ff0044; height: 20px; margin-top: 15px; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <!-- FASE 9: Recolección Aniversario -->
+    <div id="scene-9" class="scene hidden">
+        <div id="catch-hud">Meses Recolectados: <span id="fragments">0</span> / 24</div>
         <div class="card" id="catch-instructions">
-            <h1>Lluvia de Recuerdos</h1>
-            <p>Atrapa 10 estrellas fugaces antes de entrar al núcleo. Cada una representa un momento perfecto que hemos compartido.</p>
-            <button onclick="startCatch()">Comenzar</button>
+            <h1>Lluvia de Tiempo</h1>
+            <p>Atrapa 24 estrellas fugaces. Cada estrella representa un mes a tu lado, completando los 2 maravillosos años de nuestra historia antes de entrar al núcleo.</p>
+            <button onclick="startCatch()">Comenzar Recolección</button>
         </div>
         <div id="game-area" class="hidden"></div>
     </div>
 
-    <!-- FASE 7: El Núcleo Final -->
-    <div id="scene-7" class="scene hidden">
+    <!-- FASE 10: El Núcleo Final -->
+    <div id="scene-10" class="scene hidden">
         <div id="core-bg"></div>
-        <div class="card" style="max-width: 1000px; height: 90vh; background: rgba(5, 5, 10, 0.9); box-shadow: 0 0 80px rgba(0, 242, 254, 0.2); padding: 60px;">
-            <h1 style="font-size: 3em; margin-bottom: 30px; background: linear-gradient(to right, #4facfe, #00f2fe, #ff9a9e); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">El Código de mi Vida</h1>
+        <div class="card" style="max-width: 1000px; height: 90vh; background: rgba(5, 5, 10, 0.95); box-shadow: 0 0 100px rgba(0, 242, 254, 0.25); padding: 50px; border: 1px solid rgba(0, 242, 254, 0.3);">
+            <h1 style="font-size: 3.2em; margin-bottom: 25px; background: linear-gradient(to right, #4facfe, #00f2fe, #ff9a9e); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">El Código Fuente de Mi Vida</h1>
             <div id="typewriter-text"></div>
-            <button id="btn-final" class="hidden" onclick="explodeLove()" style="font-size: 24px; padding: 20px 60px; margin-top: 50px;">Sellar para la Eternidad</button>
+            <button id="btn-final" class="hidden" onclick="explodeLove()" style="font-size: 22px; padding: 20px 60px; margin-top: 40px; width: 100%;">Sellar para la Eternidad</button>
         </div>
     </div>
 
     <script>
         // Utilidad: Partículas de fondo
         const pContainer = document.getElementById('particles-container');
-        for(let i=0; i<100; i++){
+        for(let i=0; i<120; i++){
             let p = document.createElement('div');
             p.className = 'particle';
             p.style.width = Math.random() * 4 + 'px';
             p.style.height = p.style.width;
             p.style.left = Math.random() * 100 + 'vw';
             p.style.top = Math.random() * 100 + 'vh';
-            p.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            p.style.animationDuration = (Math.random() * 10 + 8) + 's';
             pContainer.appendChild(p);
         }
 
@@ -177,19 +239,21 @@
             document.getElementById('scene-' + num).classList.remove('hidden');
             document.getElementById('scene-' + num).classList.add('active');
             
-            if(num === 4) initFlashlight();
-            if(num === 7) setTimeout(startTypewriter, 1500);
+            if(num === 5) initFlashlight();
+            if(num === 6) initMemoryGame();
+            if(num === 10) setTimeout(startTypewriter, 1500);
         }
 
         // FASE 1: Terminal Boot
         const bootLines = [
-            " > [SYSTEM] Iniciando secuencia de arranque...",
-            " > [MODULO] Cargando recuerdos_compartidos.dll... [OK]",
-            " > [MODULO] Sincronizando husos horarios... [OK]",
-            " > [NETWORK] Conectando al servidor: MEYIRO_HEART...",
-            " > [WARNING] Anomalía detectada: Nivel de dopamina excedido.",
+            " > [SYSTEM] Iniciando Protocolo_Aniversario_V2.0...",
+            " > [MODULO] Cargando base de datos de recuerdos compartidos... [OK]",
+            " > [MODULO] Sincronizando chats, audios y llamadas nocturnas... [OK]",
+            " > [NETWORK] Conectando al host principal: MEYIRO_HEART...",
+            " > [INFO] 730 días registrados en el log principal del sistema.",
+            " > [WARNING] Anomalía detectada: Niveles de amor fuera de escala métrica.",
             " > [SYSTEM] Bypass de seguridad ejecutado por: Reina Blanca.",
-            " > [SUCCESS] Enlace establecido. Preparando entorno gráfico."
+            " > [SUCCESS] Enlace de almas establecido. Preparando entorno de despliegue."
         ];
         
         let lineIdx = 0;
@@ -197,30 +261,32 @@
             if(lineIdx < bootLines.length) {
                 let p = document.createElement('div');
                 p.className = 'terminal-text';
-                p.innerText = bootLines[lineIdx];
                 if(bootLines[lineIdx].includes('WARNING')) p.classList.add('terminal-error');
+                if(bootLines[lineIdx].includes('SUCCESS')) p.classList.add('terminal-highlight');
+                p.innerText = bootLines[lineIdx];
                 document.getElementById('terminal-content').appendChild(p);
+                document.getElementById('terminal-screen').scrollTop = document.getElementById('terminal-screen').scrollHeight;
                 lineIdx++;
-                setTimeout(typeTerminal, Math.random() * 800 + 400);
+                setTimeout(typeTerminal, Math.random() * 700 + 300);
             } else {
                 setTimeout(() => {
                     document.getElementById('btn-start').classList.remove('hidden');
                 }, 1000);
             }
         }
-        setTimeout(typeTerminal, 1000);
+        setTimeout(typeTerminal, 1500);
 
         // FASE 2: Clicker
         let energy = 0;
-        const reqEnergy = 80;
-        setInterval(() => { if(energy > 0 && energy < reqEnergy) { energy -= 0.5; updateBar(); } }, 200);
+        const reqEnergy = 100;
+        setInterval(() => { if(energy > 0 && energy < reqEnergy) { energy -= 0.8; updateBar(); } }, 200);
         
         function charge() {
-            energy += 3;
+            energy += 4;
             updateBar();
             if(energy >= reqEnergy) {
                 document.getElementById('btn-spam').disabled = true;
-                document.getElementById('btn-spam').innerText = "¡SISTEMA ESTABLE!";
+                document.getElementById('btn-spam').innerText = "¡NÚCLEO ESTABLE!";
                 setTimeout(() => nextScene(3), 1500);
             }
         }
@@ -232,93 +298,209 @@
 
         // FASE 3: Password
         function checkPassword() {
-            let val = document.getElementById('pwd').value.toUpperCase();
-            if(val === 'MEYIRO' || val === 'MEYIROSHIRA') {
+            let val = document.getElementById('pwd').value.toUpperCase().trim();
+            // Acepta ambas variantes del apodo
+            if(val === 'MEYIROSHITA' || val === 'MEYIROSHIRA') {
                 document.getElementById('pwd').style.borderBottomColor = '#00ff00';
                 document.getElementById('pwd').style.color = '#00ff00';
                 document.getElementById('pwd').disabled = true;
                 document.getElementById('pwd-error').style.color = '#00ff00';
-                document.getElementById('pwd-error').innerText = "ACCESO CONCEDIDO A LA REINA";
-                setTimeout(() => nextScene(4), 2000);
+                document.getElementById('pwd-error').innerText = "IDENTIDAD CONFIRMADA. BIENVENIDA, MI AMOR.";
+                setTimeout(() => nextScene(4), 2200);
             } else if (val.length >= 6) {
-                document.getElementById('pwd-error').innerText = "Entidad no reconocida.";
+                document.getElementById('pwd-error').innerText = "Entidad no reconocida en el servidor.";
             } else {
                 document.getElementById('pwd-error').innerText = "";
             }
         }
 
-        // FASE 4: Linterna Oscura
+        // FASE 4: Sliders (Hardware Sync)
+        function checkSliders() {
+            let v1 = document.getElementById('slide-1').value;
+            let v2 = document.getElementById('slide-2').value;
+            let v3 = document.getElementById('slide-3').value;
+            
+            document.getElementById('val-1').innerText = v1;
+            document.getElementById('val-2').innerText = v2;
+            document.getElementById('val-3').innerText = v3;
+            
+            if(v1 == 100 && v2 == 100 && v3 == 100) {
+                document.getElementById('btn-sliders').disabled = false;
+                document.getElementById('btn-sliders').style.boxShadow = "0 0 20px #00ff00";
+                document.getElementById('btn-sliders').innerText = "RED CONECTADA";
+            } else {
+                document.getElementById('btn-sliders').disabled = true;
+                document.getElementById('btn-sliders').style.boxShadow = "none";
+                document.getElementById('btn-sliders').innerText = "Estabilizar Red";
+            }
+        }
+
+        // FASE 5: Linterna Oscura
         function initFlashlight() {
-            document.addEventListener('mousemove', (e) => {
-                if(document.getElementById('scene-4').classList.contains('active')) {
-                    const x = e.clientX;
-                    const y = e.clientY;
-                    document.getElementById('flashlight').style.background = `radial-gradient(circle 120px at ${x}px ${y}px, transparent 0%, rgba(0,0,0,0.98) 80%, black 100%)`;
-                }
-            });
-            // Posición aleatoria del botón
+            document.addEventListener('mousemove', flashlightMove);
             const btn = document.getElementById('hidden-light-btn');
-            btn.style.left = (Math.random() * 80 + 10) + 'vw';
-            btn.style.top = (Math.random() * 80 + 10) + 'vh';
+            btn.style.left = (Math.random() * 70 + 15) + 'vw';
+            btn.style.top = (Math.random() * 70 + 15) + 'vh';
+        }
+        function flashlightMove(e) {
+            if(document.getElementById('scene-5').classList.contains('active')) {
+                const x = e.clientX;
+                const y = e.clientY;
+                document.getElementById('flashlight').style.background = `radial-gradient(circle 140px at ${x}px ${y}px, transparent 0%, rgba(0,0,0,0.98) 80%, black 100%)`;
+            }
         }
         function igniteLight() {
+            document.removeEventListener('mousemove', flashlightMove);
             document.getElementById('darkness-overlay').style.opacity = '0';
-            setTimeout(() => nextScene(5), 2000);
+            setTimeout(() => nextScene(6), 2000);
         }
 
-        // FASE 5: Ajedrez
+        // FASE 6: Memoria (Cartas)
+        const emojis = ['🎮', '🎧', '❤️', '🌌', '🎮', '🎧', '❤️', '🌌'];
+        let hasFlippedCard = false;
+        let lockBoard = false;
+        let firstCard, secondCard;
+        let matches = 0;
+
+        function initMemoryGame() {
+            const board = document.getElementById('memory-board');
+            board.innerHTML = '';
+            matches = 0;
+            // Barajar
+            emojis.sort(() => 0.5 - Math.random());
+            
+            emojis.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.classList.add('memory-card');
+                card.dataset.emoji = emoji;
+                card.innerHTML = `<span class="content">${emoji}</span>`;
+                card.addEventListener('click', flipCard);
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+
+            this.classList.add('flipped');
+
+            if (!hasFlippedCard) {
+                hasFlippedCard = true;
+                firstCard = this;
+                return;
+            }
+
+            secondCard = this;
+            checkForMatch();
+        }
+
+        function checkForMatch() {
+            let isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
+            isMatch ? disableCards() : unflipCards();
+        }
+
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            firstCard.classList.add('matched');
+            secondCard.classList.add('matched');
+            resetBoard();
+            matches++;
+            if(matches === 4) {
+                setTimeout(() => nextScene(7), 1500);
+            }
+        }
+
+        function unflipCards() {
+            lockBoard = true;
+            setTimeout(() => {
+                firstCard.classList.remove('flipped');
+                secondCard.classList.remove('flipped');
+                resetBoard();
+            }, 1000);
+        }
+
+        function resetBoard() {
+            [hasFlippedCard, lockBoard] = [false, false];
+            [firstCard, secondCard] = [null, null];
+        }
+
+        // FASE 7: Ajedrez
         function wrongMove(el) {
-            el.style.background = "rgba(255,0,0,0.4)";
-            el.style.transform = "translateX(5px)";
-            setTimeout(() => { el.style.background = ""; el.style.transform = ""; }, 300);
+            el.style.background = "rgba(255,0,0,0.5)";
+            el.style.transform = "translateY(5px)";
+            setTimeout(() => { el.style.background = "rgba(255,255,255,0.1)"; el.style.transform = ""; }, 400);
         }
         function correctMove(el) {
-            el.style.background = "rgba(0,255,0,0.4)";
+            el.style.background = "rgba(0,255,0,0.5)";
             el.style.borderColor = "#00ff00";
-            el.style.boxShadow = "0 0 30px #00ff00";
-            document.getElementById('chess-msg').innerText = "Jaque Mate al destino. El Rey está a salvo.";
-            setTimeout(() => nextScene(6), 2500);
+            el.style.boxShadow = "0 0 40px #00ff00";
+            document.getElementById('chess-msg').innerText = "Jaque Mate a la distancia. El Rey está a salvo contigo.";
+            setTimeout(() => nextScene(8), 2500);
         }
 
-        // FASE 6: Recolección
+        // FASE 8: Pregunta Quiz (Aniversario)
+        function checkQuiz() {
+            let val = document.getElementById('quiz-ans').value;
+            if(val == "2") { // 2 AÑOS
+                document.getElementById('quiz-ans').style.borderBottomColor = '#00ff00';
+                document.getElementById('quiz-ans').style.color = '#00ff00';
+                document.getElementById('quiz-ans').disabled = true;
+                document.getElementById('quiz-error').style.color = '#00ff00';
+                document.getElementById('quiz-error').innerText = "CRONOLOGÍA EXACTA. AVANZANDO.";
+                setTimeout(() => nextScene(9), 2000);
+            } else if(val.length > 0 && val != "2") {
+                document.getElementById('quiz-error').innerText = "Los datos no coinciden con nuestro aniversario.";
+            }
+        }
+
+        // FASE 9: Recolección de Estrellas (24 meses)
         let frags = 0;
         let starInterval;
         function startCatch() {
             document.getElementById('catch-instructions').classList.add('hidden');
             document.getElementById('game-area').classList.remove('hidden');
-            starInterval = setInterval(spawnStar, 600);
+            starInterval = setInterval(spawnStar, 500); // Aparecen más rápido
         }
         function spawnStar() {
-            if(frags >= 10) return;
+            if(frags >= 24) return;
             let s = document.createElement('div');
             s.className = 'catch-star';
             s.innerText = '✨';
-            s.style.left = Math.random() * 90 + 'vw';
-            let dur = Math.random() * 2 + 2;
+            s.style.left = Math.random() * 85 + 'vw';
+            let dur = Math.random() * 2.5 + 2;
             s.style.animationDuration = dur + 's';
             
             s.onmousedown = () => {
                 s.remove();
                 frags++;
                 document.getElementById('fragments').innerText = frags;
-                if(frags >= 10) {
+                if(frags >= 24) {
                     clearInterval(starInterval);
-                    document.getElementById('catch-hud').innerText = "Fragmentos Completados";
+                    document.getElementById('catch-hud').innerText = "2 Años de Recuerdos Recolectados";
                     document.getElementById('catch-hud').style.color = "#00ff00";
-                    setTimeout(() => nextScene(7), 2000);
+                    
+                    // Borrar las estrellas restantes
+                    document.querySelectorAll('.catch-star').forEach(el => el.remove());
+                    
+                    setTimeout(() => nextScene(10), 2500);
                 }
             };
             document.getElementById('game-area').appendChild(s);
             setTimeout(() => { if(s.parentElement) s.remove(); }, dur * 1000);
         }
 
-        // FASE 7: El Gran Final (Texto Épico)
-        const finalLetter = `Mi amada Reina Blanca, Meyiroshira...\n\nSi estás leyendo esto, significa que has hackeado mi sistema, recargado mi energía, iluminado mi oscuridad y salvado mi tablero. Has hecho en este juego exactamente lo mismo que has hecho en mi vida real.\n\nTe pedí que te prepararas porque quería hacer el regalo más grande y largo de la historia, pero la verdad es que ningún código, por más extenso que sea, ninguna página web y ninguna cantidad de caracteres es suficiente para compilar todo lo que siento por ti.\n\nDesde que te conocí, mi vida pasó de ser un servidor vacío a estar llena de notificaciones, de colores, de vida. Eres la dueña absoluta de mis madrugadas. Me encanta cómo, a pesar de la distancia o de las pantallas, logramos sentirnos tan cerca. Cómo un simple mensaje tuyo o escucharte en llamada hace que mis pulsaciones se aceleren y que cualquier problema, por más pesado que sea, parezca diminuto frente a ti.\n\nRecuerdo cómo todo comenzó. No buscaba nada, pero te encontré a ti, y de repente lo encontré todo. Has estado conmigo en mis peores caídas, cuando he querido rendirme, cuando perdí a mi amigo y sentía que el mundo colapsaba. Tú, con tu dulzura, con tu paciencia infinita, me tomaste de la mano y me ayudaste a ponerme de pie. Eres mi soporte, mi ancla, mi lugar seguro. \n\nMe encanta jugar contigo, no solo nuestras partidas de ajedrez donde siempre defiendes a este rey testarudo, sino el juego de la vida. Somos el mejor dúo. Me encanta tu humor, tu forma de ver el mundo, tus pequeños detalles, y hasta la forma en que escribes. Amo cada pedacito de ti.\n\nHoy quiero prometerte, frente a todo este universo que construí para ti, que siempre voy a esforzarme por ser tu paz. Que seguiré programando, luchando y construyendo un futuro donde no haya pantallas de por medio. Un futuro donde pueda abrazarte de verdad.\n\nGracias por existir, Meyiroshira. Gracias por elegirme, por aguantar mis locuras, mi intensidad y por hacerme el hombre más afortunado de todos los servidores posibles.\n\nEres el código fuente de mi felicidad. Te amo con cada átomo de mi ser, hoy, mañana y hasta el final de los tiempos.`;
+        // FASE 10: El Gran Final (Carta Épica Expandida)
+        const finalLetter = `Mi amada Reina Blanca, Meyiroshita...\n\nSi estás leyendo esto, significa que has superado todas mis pruebas. Has hackeado mi sistema de seguridad, recargado mi energía hasta el tope, sincronizado nuestros módulos de amor y confianza, iluminado mi oscuridad cuando más lo necesitaba y defendido a este rey testarudo en el tablero de la vida.\n\nTodo este recorrido es solo una pequeña simulación de lo que tú haces por mí todos los días en la vida real. \n\nHoy no es un día cualquiera. Hoy celebramos 2 años, 24 meses, 730 días desde que los servidores de nuestras vidas se conectaron por primera vez. Te pedí que te prepararas porque quería hacer el regalo más grande y detallado que mis manos pudieran programar. Quería construir algo donde cada línea de código gritara tu nombre. Pero la verdad es que ninguna página web, ningún circuito, ningún comando ni variable es capaz de compilar la inmensidad de lo que siento por ti.\n\nDesde que llegaste, mi mundo pasó de ser un espacio vacío y rutinario a estar lleno de colores, notificaciones y propósito. Eres la dueña absoluta de mis madrugadas. Me fascina cómo, sin importar los kilómetros o las pantallas entre nosotros, logramos sentirnos tan juntos. Un simple mensaje tuyo, un audio, escuchar tu voz en nuestras llamadas... todo eso es suficiente para reiniciar mi sistema, acelerar mis pulsaciones y hacer que cualquier problema parezca un simple bug que podemos arreglar juntos.\n\nRecuerdo cómo empezó toda esta aventura. Yo no estaba buscando nada en especial, pero te encontré a ti, y de repente me di cuenta de que lo había encontrado todo. Tú has estado conmigo en mis caídas más duras. Cuando he querido rendirme, cuando perdí a mi amigo y sentía que mi mundo entero daba un error fatal, tú estuviste ahí. Con tu dulzura infinita, tu paciencia y tu luz, tomaste mi mano virtualmente y me ayudaste a levantarme. Eres mi soporte vital, mi mejor compañera de equipo, mi refugio seguro.\n\nMe encanta jugar contigo. Y no solo hablo de ser el mejor dúo destrozando lobbies o nuestras épicas partidas donde me salvas, sino del juego de la vida misma. Amo tu sentido del humor, la forma única en la que ves el mundo, cómo escribes, tus pequeños detalles que me vuelven loco. Amo cada píxel, cada fragmento y cada pedacito de la increíble mujer que eres.\n\nHoy quiero hacerte una promesa frente a todo este universo digital que construí exclusivamente para ti: siempre voy a esforzarme por ser tu lugar de paz. Voy a seguir programando mi vida, estudiando, luchando y construyendo un futuro donde ya no haya pantallas, ni teclados, ni kilómetros de por medio. Un futuro donde el "ping" sea de cero milisegundos porque estaré abrazándote de verdad.\n\nGracias por existir, Meyiroshita. Gracias por aguantar mis locuras, mi intensidad, mis códigos extraños, y por hacerme sentir el hombre más afortunado de todos los servidores posibles del multiverso.\n\nEres, y siempre serás, el código fuente de mi felicidad y el amor de mi vida. Felices 2 años, mi niña hermosa. Te amo con cada átomo, hoy, mañana y hasta que el universo se quede sin energía.`;
 
         let iFinal = 0;
         const textCont = document.getElementById('typewriter-text');
+        let isTyping = false;
 
         function startTypewriter() {
+            if(isTyping) return;
+            isTyping = true;
             textCont.innerHTML = '<span id="text-final"></span><span class="cursor"></span>';
             const spanFinal = document.getElementById('text-final');
             
@@ -328,8 +510,8 @@
                     spanFinal.innerHTML += (char === '\n') ? '<br>' : char;
                     iFinal++;
                     
-                    let speed = Math.random() * 20 + 25;
-                    if(char === '.' || char === ',') speed = 350;
+                    let speed = Math.random() * 15 + 20; // Un poco más rápido para no desesperar por lo larga que es
+                    if(char === '.' || char === ',') speed = 250;
                     
                     const card = textCont.parentElement;
                     card.scrollTop = card.scrollHeight;
@@ -344,36 +526,36 @@
 
         function explodeLove() {
             const btn = document.getElementById('btn-final');
-            btn.innerText = "TE AMO INFINITAMENTE";
+            btn.innerText = "TE AMO INFINITAMENTE, FELIZ ANIVERSARIO";
             btn.style.background = "linear-gradient(135deg, #ff0844, #ffb199)";
             btn.style.boxShadow = "0 0 80px rgba(255, 8, 68, 1)";
             btn.style.pointerEvents = "none";
-            btn.style.transform = "scale(1.1)";
+            btn.style.transform = "scale(1.05)";
             
-            // Explosión masiva
-            for(let j=0; j<150; j++) {
+            // Explosión masiva de emociones
+            for(let j=0; j<200; j++) {
                 setTimeout(() => {
                     let h = document.createElement('div');
-                    h.innerText = ["💖", "✨", "❤️", "🌌", "👑", "🥺"][Math.floor(Math.random()*6)];
+                    h.innerText = ["💖", "✨", "❤️", "🌌", "👑", "🥺", "🎮", "2️⃣"][Math.floor(Math.random()*8)];
                     h.style.position = "absolute";
-                    h.style.fontSize = (Math.random() * 40 + 20) + "px";
+                    h.style.fontSize = (Math.random() * 45 + 20) + "px";
                     h.style.left = "50vw";
-                    h.style.top = "80vh";
+                    h.style.top = "85vh";
                     h.style.zIndex = "100";
                     h.style.pointerEvents = "none";
-                    h.style.transition = "all 2.5s cubic-bezier(0.25, 1, 0.5, 1)";
+                    h.style.transition = "all 3s cubic-bezier(0.25, 1, 0.5, 1)";
                     document.body.appendChild(h);
                     
                     setTimeout(() => {
-                        let x = (Math.random()-0.5)*200;
-                        let y = -(Math.random()*120 + 20);
+                        let x = (Math.random()-0.5)*220;
+                        let y = -(Math.random()*130 + 20);
                         let rot = Math.random()*1080;
-                        h.style.transform = `translate(${x}vw, ${y}vh) scale(${Math.random()+0.5}) rotate(${rot}deg)`;
+                        h.style.transform = `translate(${x}vw, ${y}vh) scale(${Math.random()+0.6}) rotate(${rot}deg)`;
                         h.style.opacity = "0";
                     }, 50);
                     
-                    setTimeout(() => h.remove(), 2600);
-                }, j * 30);
+                    setTimeout(() => h.remove(), 3100);
+                }, j * 25);
             }
         }
     </script>
