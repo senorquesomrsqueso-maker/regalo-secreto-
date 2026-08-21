@@ -3,224 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto Trilogía - Para Meyiroshita ✨</title>
+    <title>Proyecto Eternidad - Para Meyiroshita ✨</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito:wght@300;400;700&family=Fira+Code:wght@400;700&display=swap');
         
-        body, html { margin: 0; padding: 0; background: #07030f; color: #fff; font-family: 'Nunito', sans-serif; overflow: hidden; width: 100vw; height: 100vh; }
+        body, html { margin: 0; padding: 0; background: #010103; color: #fff; font-family: 'Nunito', sans-serif; overflow: hidden; width: 100vw; height: 100vh; }
         .scene { position: absolute; width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 1.5s ease, filter 1.5s ease; padding: 20px; box-sizing: border-box; }
         .hidden { opacity: 0; pointer-events: none; z-index: -1; filter: blur(10px); }
         .active { opacity: 1; pointer-events: all; z-index: 10; filter: blur(0px); }
         
-        /* Glassmorphism Cards */
-        .card { background: rgba(255, 105, 180, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,105,180,0.15); padding: 50px; border-radius: 25px; text-align: center; max-width: 850px; width: 90%; box-shadow: 0 15px 50px rgba(0,0,0,0.9); z-index: 10; position: relative; max-height: 85vh; overflow-y: auto; }
+        .card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); padding: 40px; border-radius: 25px; text-align: center; max-width: 850px; width: 90%; box-shadow: 0 15px 50px rgba(0,0,0,0.9); z-index: 10; position: relative; max-height: 85vh; overflow-y: auto; }
         .card::-webkit-scrollbar { width: 6px; }
         .card::-webkit-scrollbar-track { background: transparent; }
-        .card::-webkit-scrollbar-thumb { background: rgba(255, 105, 180, 0.5); border-radius: 10px; }
+        .card::-webkit-scrollbar-thumb { background: rgba(79, 172, 254, 0.5); border-radius: 10px; }
 
-        h1 { font-family: 'Cinzel', serif; color: #ff69b4; margin-top: 0; text-shadow: 0 0 20px rgba(255, 105, 180, 0.7); font-size: 2.5em; letter-spacing: 2px; }
-        p { font-size: 19px; line-height: 1.8; color: #f1f5f9; }
+        h1 { font-family: 'Cinzel', serif; color: #4facfe; margin-top: 0; text-shadow: 0 0 20px rgba(79, 172, 254, 0.7); font-size: 2.3em; letter-spacing: 2px; }
+        p { font-size: 18px; line-height: 1.7; color: #cbd5e1; }
 
-        button { background: linear-gradient(135deg, #ff69b4, #da70d6); border: none; padding: 18px 40px; border-radius: 30px; color: #fff; font-weight: bold; cursor: pointer; margin-top: 25px; font-size: 18px; transition: all 0.3s; box-shadow: 0 5px 25px rgba(255, 105, 180, 0.3); text-transform: uppercase; letter-spacing: 1px; }
-        button:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 35px rgba(255, 105, 180, 0.6); }
+        button { background: linear-gradient(135deg, #4facfe, #00f2fe); border: none; padding: 16px 35px; border-radius: 30px; color: #fff; font-weight: bold; cursor: pointer; margin-top: 20px; font-size: 17px; transition: all 0.3s; box-shadow: 0 5px 25px rgba(0, 242, 254, 0.3); text-transform: uppercase; letter-spacing: 1px; }
+        button:hover { transform: translateY(-3px) scale(1.05); box-shadow: 10px 35px rgba(0, 242, 254, 0.6); }
         button:active { transform: translateY(2px) scale(0.95); }
         button:disabled { background: #555; box-shadow: none; cursor: not-allowed; transform: none; }
 
-        /* Inputs Generales */
-        .cyber-input { background: transparent; border: none; border-bottom: 2px solid #ff69b4; color: #fff; font-size: 24px; text-align: center; font-family: 'Cinzel', serif; outline: none; width: 250px; letter-spacing: 3px; text-transform: uppercase; margin-top: 20px; transition: 0.3s; }
-        .cyber-input:focus { border-bottom-color: #dda0dd; }
+        .cyber-input { background: transparent; border: none; border-bottom: 2px solid #4facfe; color: #fff; font-size: 24px; text-align: center; font-family: 'Cinzel', serif; outline: none; width: 250px; letter-spacing: 3px; text-transform: uppercase; margin-top: 20px; transition: 0.3s; }
+        .cyber-input:focus { border-bottom-color: #ff9a9e; }
 
         /* FASE 1: Terminal */
-        .terminal { font-family: 'Fira Code', monospace; text-align: left; background: rgba(5,0,10,0.9); padding: 30px; border-radius: 10px; border: 1px solid #ff69b4; width: 100%; height: 320px; overflow-y: auto; position: relative; }
-        .terminal-text { color: #ff69b4; font-size: 15px; line-height: 1.6; text-shadow: 0 0 5px rgba(255, 105, 180, 0.5); }
-        .terminal-error { color: #ff4757; text-shadow: 0 0 5px #ff4757; }
-        .terminal-highlight { color: #00ffcc; text-shadow: 0 0 5px #00ffcc; font-weight: bold; }
+        .terminal { font-family: 'Fira Code', monospace; text-align: left; background: rgba(0,0,0,0.85); padding: 25px; border-radius: 10px; border: 1px solid #4facfe; width: 100%; height: 280px; overflow-y: auto; position: relative; box-sizing: border-box; }
+        .terminal-text { color: #00ff00; font-size: 14px; line-height: 1.5; text-shadow: 0 0 5px #00ff00; }
+        .terminal-error { color: #ff0044; text-shadow: 0 0 5px #ff0044; }
+        .terminal-highlight { color: #00f2fe; text-shadow: 0 0 5px #00f2fe; font-weight: bold; }
         
-        /* FASE 2: Energía (Poción de Cristales) */
-        .progress-container { width: 100%; height: 40px; background: rgba(255,255,255,0.05); border-radius: 20px; margin: 40px 0; overflow: hidden; border: 2px solid #ff69b4; position: relative; box-shadow: inset 0 0 10px rgba(0,0,0,0.8); }
-        #energy-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #ff4757, #ff69b4, #dda0dd, #00ffcc); transition: width 0.1s; box-shadow: 0 0 20px #ff69b4; }
+        /* FASE 2: Reactividad (Nuevo minijuego de velocidad de pulso) */
+        .reaction-box { width: 100%; height: 200px; background: rgba(255,255,255,0.05); border: 2px dashed #4facfe; border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: bold; cursor: pointer; margin: 20px 0; transition: 0.3s; user-select: none; }
 
-        /* FASE 4: Sliders de Sincronización */
-        .slider-group { margin: 25px 0; text-align: left; }
-        .slider-group label { display: block; margin-bottom: 10px; font-family: 'Fira Code', monospace; color: #ff69b4; font-size: 16px; }
+        /* FASE 3: Encriptado de Bloques (Nuevo puzzle lógico) */
+        .puzzle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 350px; margin: 20px auto; }
+        .puzzle-tile { aspect-ratio: 1; background: rgba(79, 172, 254, 0.15); border: 1px solid #4facfe; border-radius: 12px; font-size: 26px; font-family: 'Fira Code'; font-weight: bold; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; }
+        .puzzle-tile:hover { background: rgba(79, 172, 254, 0.4); transform: scale(1.05); }
+
+        /* FASE 4: Alineación de Ondas (Slider deslizante múltiple) */
+        .wave-group { margin: 20px 0; text-align: left; }
+        .wave-group label { display: block; margin-bottom: 8px; font-family: 'Fira Code', monospace; color: #4facfe; font-size: 15px; }
         input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
-        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 25px; width: 25px; border-radius: 50%; background: #ff69b4; cursor: pointer; margin-top: -10px; box-shadow: 0 0 15px #ff69b4; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 22px; width: 22px; border-radius: 50%; background: #ff9a9e; cursor: pointer; margin-top: -8px; box-shadow: 0 0 12px #ff9a9e; }
         input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: rgba(255,255,255,0.2); border-radius: 5px; }
-        
-        /* FASE 5: Linterna Mágica */
-        #darkness-overlay { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 50; transition: opacity 2s; }
-        .flashlight { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle 160px at 50% 50%, transparent 0%, rgba(0,0,0,0.98) 80%, black 100%); pointer-events: none; z-index: 51; }
-        .hidden-btn { position: absolute; z-index: 49; background: #fff; color: #000; box-shadow: 0 0 50px #ff69b4; }
 
-        /* FASE 6: Memoria de Pétalos (Cartas) */
-        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 30px; }
-        .memory-card { aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid #ff69b4; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 40px; cursor: pointer; transition: transform 0.5s; transform-style: preserve-3d; }
-        .memory-card.flipped { background: rgba(255, 105, 180, 0.2); border-color: #ff69b4; box-shadow: 0 0 15px rgba(255, 105, 180, 0.4); transform: rotateY(180deg); }
+        /* FASE 5: Linterna */
+        #darkness-overlay { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 50; transition: opacity 2s; }
+        .flashlight { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle 150px at 50% 50%, transparent 0%, rgba(0,0,0,0.98) 80%, black 100%); pointer-events: none; z-index: 51; }
+        .hidden-btn { position: absolute; z-index: 49; background: #fff; color: #000; box-shadow: 0 0 40px #fff; }
+
+        /* FASE 6: Memoria de Cartas */
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+        .memory-card { aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid #4facfe; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 35px; cursor: pointer; transition: transform 0.5s; transform-style: preserve-3d; }
+        .memory-card.flipped { background: rgba(79, 172, 254, 0.2); border-color: #00f2fe; box-shadow: 0 0 15px rgba(0, 242, 254, 0.4); transform: rotateY(180deg); }
         .memory-card .content { transform: rotateY(180deg); display: none; }
         .memory-card.flipped .content { display: block; }
-        .memory-card.matched { background: rgba(0, 255, 204, 0.2); border-color: #00ffcc; box-shadow: 0 0 15px rgba(0, 255, 204, 0.4); cursor: default; }
+        .memory-card.matched { background: rgba(0, 255, 0, 0.2); border-color: #00ff00; box-shadow: 0 0 15px rgba(0, 255, 0, 0.4); cursor: default; }
 
-        /* FASE 7: Constelación / Laberinto 2D de Estrellas */
-        .constellation-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 30px auto; max-width: 300px; }
-        .star-node { aspect-ratio: 1; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 45px; cursor: pointer; transition: 0.3s; border: 1px solid rgba(255,255,255,0.2); }
-        .star-node:hover { background: rgba(255,105,180,0.3); transform: scale(1.05); }
+        /* FASE 7: Laberinto de Códigos / Conexión de Círculos */
+        .node-map { display: flex; justify-content: space-around; margin: 30px 0; }
+        .node-circle { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #4facfe; display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: pointer; background: rgba(0,0,0,0.5); transition: 0.3s; }
+        .node-circle.active-node { border-color: #00ff00; background: rgba(0,255,0,0.2); box-shadow: 0 0 15px #00ff00; }
 
-        /* FASE 9: Recolección de 90 Días */
+        /* FASE 8: Lluvia de Estrellas (Recolección 3 Meses) */
         #game-area { position: absolute; width: 100vw; height: 100vh; z-index: 5; overflow: hidden;}
-        .collectible-heart { position: absolute; font-size: 45px; cursor: crosshair; filter: drop-shadow(0 0 15px #ff69b4); animation: floatHeart 4s linear infinite; user-select: none; }
-        @keyframes floatHeart { 0% { transform: translateY(110vh) translateX(0) rotate(0deg); } 100% { transform: translateY(-10vh) translateX(150px) rotate(360deg); } }
-        #catch-hud { position: absolute; top: 30px; font-size: 28px; font-weight: bold; color: #ff69b4; text-shadow: 0 0 10px #ff69b4; z-index: 20; }
+        .catch-star { position: absolute; font-size: 40px; cursor: crosshair; filter: drop-shadow(0 0 12px #ff9a9e); animation: floatStar 3.5s linear infinite; user-select: none; }
+        @keyframes floatStar { 0% { transform: translateY(110vh) translateX(0) rotate(0deg); } 100% { transform: translateY(-10vh) translateX(100px) rotate(360deg); } }
+        #catch-hud { position: absolute; top: 25px; font-size: 24px; font-weight: bold; color: #ff9a9e; text-shadow: 0 0 10px #ff9a9e; z-index: 20; }
 
-        /* FASE 10: Final */
-        #core-bg { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle at center, rgba(255, 105, 180, 0.15) 0%, transparent 70%); z-index: 1; pointer-events: none; }
-        #typewriter-text { font-size: 20px; line-height: 2; color: #f8fafc; text-align: left; min-height: 50vh; text-shadow: 0 2px 4px rgba(0,0,0,0.5); padding-right: 15px; }
-        .cursor { display: inline-block; width: 10px; height: 20px; background: #ff69b4; animation: blink 0.8s infinite; margin-left: 5px; }
+        /* FASE 9: El Núcleo Final */
+        #core-bg { position: absolute; width: 100vw; height: 100vh; background: radial-gradient(circle at center, rgba(79, 172, 254, 0.15) 0%, transparent 70%); z-index: 1; pointer-events: none; }
+        #typewriter-text { font-size: 17px; line-height: 1.8; color: #e2e8f0; text-align: left; min-height: 45vh; text-shadow: 0 2px 4px rgba(0,0,0,0.5); padding-right: 10px; }
+        .cursor { display: inline-block; width: 8px; height: 18px; background: #00f2fe; animation: blink 0.8s infinite; margin-left: 4px; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-        /* Partículas de fondo 2D */
-        .particle { position: absolute; background: #ff69b4; border-radius: 50%; pointer-events: none; opacity: 0.3; animation: drift linear infinite; }
+        .particle { position: absolute; background: white; border-radius: 50%; pointer-events: none; opacity: 0.3; animation: drift linear infinite; }
         @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-100vh); } }
-
     </style>
 </head>
 <body>
 
     <div id="particles-container"></div>
 
-    <!-- FASE 1: Terminal Boot Trilogía -->
+    <!-- FASE 1: Terminal Boot -->
     <div id="scene-1" class="scene active">
         <div class="card" style="max-width: 750px;">
+            <h1>Cargando Tercer Hito</h1>
             <div class="terminal" id="terminal-screen">
                 <div id="terminal-content"></div>
             </div>
-            <button id="btn-start" class="hidden" onclick="nextScene(2)">Iniciar Secuencia de los 3 Meses</button>
+            <button id="btn-start" class="hidden" onclick="nextScene(2)">Iniciar Secuencia de 3 Meses</button>
         </div>
     </div>
 
-    <!-- FASE 2: Canalización de Cristales (Clicker) -->
+    <!-- FASE 2: Sincronización de Pulso (Nuevo Minijuego) -->
     <div id="scene-2" class="scene hidden">
         <div class="card">
-            <h1>El Núcleo de los 90 Días</h1>
-            <p>Cada risa, cada llamada de medianoche y cada mensaje de estos 3 meses deben comprimirse en pura energía pura.<br><strong>¡Presiona el cristal hasta llenar la barra al 100%!</strong></p>
-            <div class="progress-container"><div id="energy-bar"></div></div>
-            <p id="energy-text" style="font-family: 'Fira Code', monospace; color: #ff69b4; font-size: 22px; font-weight: bold;">0% ARMONIZADO</p>
-            <button id="btn-spam" onclick="charge()">[ INFUNDIR ENERGÍA ]</button>
+            <h1>Sincronización de Pulso</h1>
+            <p>Para comprobar que estás conectada con este sistema, atrapa el pulso exacto del amor cuando se ponga brillante y verde.<br><strong>¡Atrapa 5 pulsos estables!</strong></p>
+            <div id="reaction-box" class="reaction-box" onclick="handleReactionClick()">Esperando señal del sistema...</div>
+            <p style="font-family: 'Fira Code'; color: #4facfe;">Pulsos sincronizados: <span id="pulse-count">0</span> / 5</p>
         </div>
     </div>
 
-    <!-- FASE 3: Decodificador de Identidad -->
+    <!-- FASE 3: Desencriptado de Secuencia (Nuevo Mini-Puzzle) -->
     <div id="scene-3" class="scene hidden">
         <div class="card">
-            <h1>Verificación de la Reina</h1>
-            <p>El sistema de seguridad de este trimestre requiere el nombre de la única dueña de este corazón y de este código.</p>
-            <input type="text" class="cyber-input" id="pwd" maxlength="15" autocomplete="off" oninput="checkPassword()">
-            <p id="pwd-error" style="color: #ff4757; height: 20px; margin-top: 15px; font-weight: bold; font-family: 'Fira Code';"></p>
+            <h1>Matriz de Conexión</h1>
+            <p>Ordena los bloques numéricos del 1 al 9 en orden ascendente tocándolos para desbloquear el siguiente nivel de seguridad.</p>
+            <div class="puzzle-grid" id="puzzle-board"></div>
+            <p id="puzzle-msg" style="color: #00ff00; height: 20px; font-weight: bold; margin-top: 10px;"></p>
         </div>
     </div>
 
-    <!-- FASE 4: Calibración de Conexión (Sliders) -->
+    <!-- FASE 4: Calibración de Frecuencias (Sliders Avanzados) -->
     <div id="scene-4" class="scene hidden">
         <div class="card">
-            <h1>Sintonía Trimestral</h1>
-            <p>Los parámetros de nuestra conexión inicial necesitan calibrarse al máximo nivel para desbloquear los siguientes niveles.</p>
+            <h1>Calibración de Frecuencias</h1>
+            <p>Los canales de comunicación de estos 3 meses necesitan sintonía fina. Ajusta los tres núcleos al 100%.</p>
             
-            <div class="slider-group">
-                <label>Complicidad: <span id="val-1">0</span>%</label>
-                <input type="range" id="slide-1" min="0" max="100" value="0" oninput="checkSliders()">
+            <div class="wave-group">
+                <label>Núcleo de Complicidad: <span id="w-val-1">0</span>%</label>
+                <input type="range" id="w-slide-1" min="0" max="100" value="0" oninput="checkWaves()">
             </div>
-            <div class="slider-group">
-                <label>Risas Compartidas: <span id="val-2">0</span>%</label>
-                <input type="range" id="slide-2" min="0" max="100" value="0" oninput="checkSliders()">
+            <div class="wave-group">
+                <label>Núcleo de Risas Nocturnas: <span id="w-val-2">0</span>%</label>
+                <input type="range" id="w-slide-2" min="0" max="100" value="0" oninput="checkWaves()">
             </div>
-            <div class="slider-group">
-                <label>Amor Incondicional: <span id="val-3">0</span>%</label>
-                <input type="range" id="slide-3" min="0" max="100" value="0" oninput="checkSliders()">
+            <div class="wave-group">
+                <label>Núcleo de Amor Infinito: <span id="w-val-3">0</span>%</label>
+                <input type="range" id="w-slide-3" min="0" max="100" value="0" oninput="checkWaves()">
             </div>
             
-            <button id="btn-sliders" disabled onclick="nextScene(5)">Sincronizar Frecuencia</button>
+            <button id="btn-waves" disabled onclick="nextScene(5)">Frecuencia Establecida</button>
         </div>
     </div>
 
-    <!-- FASE 5: El Haz de Luz en la Bruma -->
+    <!-- FASE 5: La Linterna en la Oscuridad -->
     <div id="scene-5" class="scene hidden">
         <div id="darkness-overlay">
             <div class="flashlight" id="flashlight"></div>
-            <div id="hidden-light-btn" class="hidden-btn" style="padding: 20px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; width: 80px; height: 80px; font-size: 40px;" onclick="igniteLight()">💖</div>
+            <div id="hidden-light-btn" class="hidden-btn" style="padding: 15px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; width: 70px; height: 70px; font-size: 35px;" onclick="igniteLight()">✨</div>
         </div>
         <div class="card" style="z-index: 60; background: transparent; border: none; box-shadow: none; pointer-events: none;">
-            <h1 style="color: rgba(255,255,255,0.4); text-shadow: none;">Encuentra el Brillo</h1>
-            <p style="color: rgba(255,255,255,0.4);">Incluso en los días nublados, tú eres la luz que orienta todo mi código. Mueve el cursor y descubre el centro.</p>
+            <h1 style="color: rgba(255,255,255,0.4); text-shadow: none;">Ilumina la Distancia</h1>
+            <p style="color: rgba(255,255,255,0.4);">Mueve el cursor por la oscuridad para encontrar el punto de luz que guía nuestro camino.</p>
         </div>
     </div>
 
-    <!-- FASE 6: Archivos de Memoria (Memoria 2D) -->
+    <!-- FASE 6: Memoria de Pareja -->
     <div id="scene-6" class="scene hidden">
         <div class="card">
-            <h1>Fragmentos del Trimestre</h1>
-            <p>La memoria guardó nuestros mejores momentos en pares ocultos. Encuéntralos todos para restaurar los registros.</p>
+            <h1>Memoria del Dúo</h1>
+            <p>Encuentra los pares ocultos en el sistema para restaurar las imágenes de nuestros momentos favoritos de estos 3 meses.</p>
             <div class="memory-grid" id="memory-board"></div>
         </div>
     </div>
 
-    <!-- FASE 7: Constelación del Destino -->
+    <!-- FASE 7: Secuencia de Nodos (Nuevo minijuego de conexión lógica) -->
     <div id="scene-7" class="scene hidden">
         <div class="card">
-            <h1>La Órbita Correcta</h1>
-            <p>En el mapa estelar de estos 3 meses, hay múltiples caminos, pero solo un símbolo representa perfectamente lo que construimos juntos.</p>
-            <div class="constellation-grid">
-                <div class="star-node" onclick="wrongMove(this)">🪐</div>
-                <div class="star-node" onclick="wrongMove(this)">☄️</div>
-                <div class="star-node" onclick="wrongMove(this)">🌌</div>
-                <div class="star-node" onclick="wrongMove(this)">🌙</div>
-                <div class="star-node" style="background: rgba(255,75,87,0.3); cursor: default; border-color: #ff4757;">💫</div>
-                <div class="star-node" onclick="wrongMove(this)">⭐</div>
-                <div class="star-node" onclick="correctMove(this)">👑</div>
-                <div class="star-node" onclick="wrongMove(this)">⚡</div>
-                <div class="star-node" onclick="wrongMove(this)">🔮</div>
+            <h1>Red de Canales</h1>
+            <p>Activa los 3 nodos principales en orden secuencial (1 -> 2 -> 3) para enlazar los servidores de manera definitiva.</p>
+            <div class="node-map">
+                <div class="node-circle" id="node-1" onclick="activateNode(1)">01</div>
+                <div class="node-circle" id="node-2" onclick="activateNode(2)">02</div>
+                <div class="node-circle" id="node-3" onclick="activateNode(3)">03</div>
             </div>
-            <p id="constellation-msg" style="height: 20px; color: #00ffcc; font-weight: bold; margin-top: 15px;"></p>
+            <p id="node-msg" style="color: #ff9a9e; font-weight: bold; height: 20px;"></p>
         </div>
     </div>
 
-    <!-- FASE 8: Pregunta del Trimestre -->
+    <!-- FASE 8: Recolección de Fragmentos de 3 Meses -->
     <div id="scene-8" class="scene hidden">
-        <div class="card">
-            <h1>Validación de Hitos</h1>
-            <p>Para confirmar que posees las credenciales autorizadas, responde al siguiente reto temporal:</p>
-            <h2 style="color: #dda0dd; font-family: 'Fira Code';">¿Cuántos meses maravillosos estamos cumpliendo en este preciso instante?</h2>
-            <input type="number" class="cyber-input" id="quiz-ans" oninput="checkQuiz()">
-            <p id="quiz-error" style="color: #ff4757; height: 20px; margin-top: 15px; font-weight: bold;"></p>
-        </div>
-    </div>
-
-    <!-- FASE 9: Recolección de los 90 Días -->
-    <div id="scene-9" class="scene hidden">
-        <div id="catch-hud">Días Recolectados: <span id="fragments">0</span> / 90</div>
+        <div id="catch-hud">Días Recolectados: <span id="fragments">0</span> / 15</div>
         <div class="card" id="catch-instructions">
-            <h1>Lluvia de Días Felices</h1>
-            <p>Atrapa 90 destellos dorados y rosados. Cada uno equivale a un día de estos 3 meses de noviazgo antes de acceder al núcleo final.</p>
+            <h1>Lluvia de Estrellas del Tercer Mes</h1>
+            <p>Atrapa 15 fragmentos estelares. Cada uno representa una semana y media de este hermoso tercer mes juntos antes de abrir la carta principal.</p>
             <button onclick="startCatch()">Comenzar Recolección</button>
         </div>
         <div id="game-area" class="hidden"></div>
     </div>
 
-    <!-- FASE 10: El Núcleo Definitivo -->
-    <div id="scene-10" class="scene hidden">
+    <!-- FASE 9: El Núcleo Final (Carta Extendida con el mensaje solicitado) -->
+    <div id="scene-9" class="scene hidden">
         <div id="core-bg"></div>
-        <div class="card" style="max-width: 1000px; height: 90vh; background: rgba(10, 5, 18, 0.95); box-shadow: 0 0 100px rgba(255, 105, 180, 0.25); padding: 50px; border: 1px solid rgba(255, 105, 180, 0.3);">
-            <h1 style="font-size: 3.2em; margin-bottom: 25px; background: linear-gradient(to right, #ff69b4, #dda0dd, #00ffcc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">El Código Fuente de Nuestros 3 Meses</h1>
+        <div class="card" style="max-width: 950px; height: 88vh; background: rgba(5, 5, 10, 0.96); box-shadow: 0 0 100px rgba(0, 242, 254, 0.25); padding: 45px; border: 1px solid rgba(0, 242, 254, 0.3);">
+            <h1 style="font-size: 2.8em; margin-bottom: 20px; background: linear-gradient(to right, #4facfe, #00f2fe, #ff9a9e); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">El Código Fuente de Nuestro Tercer Mes</h1>
             <div id="typewriter-text"></div>
-            <button id="btn-final" class="hidden" onclick="explodeLove()" style="font-size: 22px; padding: 20px 60px; margin-top: 40px; width: 100%;">Sellar el Tercer Mes</button>
+            <button id="btn-final" class="hidden" onclick="explodeLove()" style="font-size: 20px; padding: 18px 50px; margin-top: 30px; width: 100%;">Sellar Este Aniversario</button>
         </div>
     </div>
 
     <script>
-        // Utilidad: Partículas 2D de fondo
+        // Partículas de fondo
         const pContainer = document.getElementById('particles-container');
         for(let i=0; i<100; i++){
             let p = document.createElement('div');
             p.className = 'particle';
-            p.style.width = Math.random() * 4 + 'px';
+            p.style.width = Math.random() * 3 + 'px';
             p.style.height = p.style.width;
             p.style.left = Math.random() * 100 + 'vw';
             p.style.top = Math.random() * 100 + 'vh';
@@ -228,7 +211,6 @@
             pContainer.appendChild(p);
         }
 
-        // Utilidad: Control de Escenas
         function nextScene(num) {
             document.querySelectorAll('.scene').forEach(s => {
                 s.classList.remove('active');
@@ -237,98 +219,129 @@
             document.getElementById('scene-' + num).classList.remove('hidden');
             document.getElementById('scene-' + num).classList.add('active');
             
+            if(num === 2) initReactionGame();
+            if(num === 3) initPuzzleGame();
             if(num === 5) initFlashlight();
             if(num === 6) initMemoryGame();
-            if(num === 10) setTimeout(startTypewriter, 1500);
+            if(num === 9) setTimeout(startTypewriter, 1200);
         }
 
-        // FASE 1: Terminal Boot
+        // FASE 1: Terminal
         const bootLines = [
-            " > [SYSTEM] Inicializando Protocolo_Trimestre_V3.0...",
-            " > [MODULO] Cargando base de datos de los últimos 90 días... [OK]",
-            " > [MODULO] Sincronizando risas, llamadas y momentos especiales... [OK]",
-            " > [NETWORK] Enlazando al host principal: MEYIRO_HEART_3M...",
-            " > [INFO] 3 meses exactos registrados en el log principal.",
-            " > [WARNING] Anomalía detectada: Felicidad superando los límites previstos.",
-            " > [SYSTEM] Autorización concedida por: Reina Blanca.",
-            " > [SUCCESS] Canal abierto con éxito. Preparando despliegue 2D."
+            " > [SYSTEM] Inicializando Protocolo_Tercer_Mes_V3.0...",
+            " > [MODULO] Cargando registros de risas, llamadas y complicidad... [OK]",
+            " > [NETWORK] Enlazando servidores de afecto con Meyiroshita... [OK]",
+            " > [INFO] 90 días exactos registrados en el log principal.",
+            " > [SUCCESS] Entorno de minijuegos optimizado y listo."
         ];
-        
         let lineIdx = 0;
         function typeTerminal() {
             if(lineIdx < bootLines.length) {
                 let p = document.createElement('div');
                 p.className = 'terminal-text';
-                if(bootLines[lineIdx].includes('WARNING')) p.classList.add('terminal-error');
                 if(bootLines[lineIdx].includes('SUCCESS')) p.classList.add('terminal-highlight');
                 p.innerText = bootLines[lineIdx];
                 document.getElementById('terminal-content').appendChild(p);
                 document.getElementById('terminal-screen').scrollTop = document.getElementById('terminal-screen').scrollHeight;
                 lineIdx++;
-                setTimeout(typeTerminal, Math.random() * 700 + 300);
+                setTimeout(typeTerminal, Math.random() * 500 + 300);
             } else {
-                setTimeout(() => {
-                    document.getElementById('btn-start').classList.remove('hidden');
-                }, 1000);
+                setTimeout(() => document.getElementById('btn-start').classList.remove('hidden'), 800);
             }
         }
-        setTimeout(typeTerminal, 1500);
+        setTimeout(typeTerminal, 1000);
 
-        // FASE 2: Clicker de Cristales
-        let energy = 0;
-        const reqEnergy = 100;
-        setInterval(() => { if(energy > 0 && energy < reqEnergy) { energy -= 0.8; updateBar(); } }, 200);
-        
-        function charge() {
-            energy += 5;
-            updateBar();
-            if(energy >= reqEnergy) {
-                document.getElementById('btn-spam').disabled = true;
-                document.getElementById('btn-spam').innerText = "¡NÚCLEO ARMONIZADO!";
-                setTimeout(() => nextScene(3), 1500);
-            }
+        // FASE 2: Reacción de Pulso (Minijuego Nuevo)
+        let pulseCount = 0;
+        let pulseActive = false;
+        let pulseTimer = null;
+        function initReactionGame() {
+            pulseCount = 0;
+            document.getElementById('pulse-count').innerText = pulseCount;
+            nextPulse();
         }
-        function updateBar() {
-            let p = Math.min((energy/reqEnergy)*100, 100);
-            document.getElementById('energy-bar').style.width = p + '%';
-            document.getElementById('energy-text').innerText = Math.floor(p) + '% ARMONIZADO';
-        }
-
-        // FASE 3: Password
-        function checkPassword() {
-            let val = document.getElementById('pwd').value.toUpperCase().trim();
-            if(val === 'MEYIROSHITA' || val === 'MEYIROSHIRA') {
-                document.getElementById('pwd').style.borderBottomColor = '#00ffcc';
-                document.getElementById('pwd').style.color = '#00ffcc';
-                document.getElementById('pwd').disabled = true;
-                document.getElementById('pwd-error').style.color = '#00ffcc';
-                document.getElementById('pwd-error').innerText = "IDENTIDAD AUTORIZADA. HOLA, MI AMOR.";
-                setTimeout(() => nextScene(4), 2200);
-            } else if (val.length >= 6) {
-                document.getElementById('pwd-error').innerText = "Credencial no reconocida en este servidor.";
-            } else {
-                document.getElementById('pwd-error').innerText = "";
-            }
-        }
-
-        // FASE 4: Sliders
-        function checkSliders() {
-            let v1 = document.getElementById('slide-1').value;
-            let v2 = document.getElementById('slide-2').value;
-            let v3 = document.getElementById('slide-3').value;
+        function nextPulse() {
+            if(pulseCount >= 5) return;
+            pulseActive = false;
+            const box = document.getElementById('reaction-box');
+            box.style.background = "rgba(255,255,255,0.05)";
+            box.style.borderColor = "#4facfe";
+            box.innerText = "Esperando señal...";
             
-            document.getElementById('val-1').innerText = v1;
-            document.getElementById('val-2').innerText = v2;
-            document.getElementById('val-3').innerText = v3;
+            let randomTime = Math.random() * 2000 + 1500;
+            pulseTimer = setTimeout(() => {
+                pulseActive = true;
+                box.style.background = "rgba(0,255,0,0.25)";
+                box.style.borderColor = "#00ff00";
+                box.innerText = "¡PULSA AHORA, MI AMOR! ✨";
+            }, randomTime);
+        }
+        function handleReactionClick() {
+            const box = document.getElementById('reaction-box');
+            if(pulseActive) {
+                pulseCount++;
+                document.getElementById('pulse-count').innerText = pulseCount;
+                if(pulseCount >= 5) {
+                    box.innerText = "¡Sincronización de Pulso Exitosa!";
+                    box.style.borderColor = "#00ff00";
+                    setTimeout(() => nextScene(3), 1500);
+                } else {
+                    box.innerText = "¡Bien! Siguiente pulso...";
+                    setTimeout(nextPulse, 1000);
+                }
+            } else {
+                clearTimeout(pulseTimer);
+                box.innerText = "¡Muy pronto! Intenta de nuevo...";
+                box.style.borderColor = "#ff0044";
+                setTimeout(nextPulse, 1200);
+            }
+        }
+
+        // FASE 3: Puzzle numérico (Nuevo Minijuego)
+        let currentTargetNum = 1;
+        function initPuzzleGame() {
+            currentTargetNum = 1;
+            document.getElementById('puzzle-msg').innerText = "";
+            const board = document.getElementById('puzzle-board');
+            board.innerHTML = '';
+            let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => 0.5 - Math.random());
+            numbers.forEach(n => {
+                let tile = document.createElement('div');
+                tile.className = 'puzzle-tile';
+                tile.innerText = n;
+                tile.onclick = () => handlePuzzleClick(tile, n);
+                board.appendChild(tile);
+            });
+        }
+        function handlePuzzleClick(tile, num) {
+            if(num === currentTargetNum) {
+                tile.style.background = "rgba(0,255,0,0.3)";
+                tile.style.borderColor = "#00ff00";
+                tile.style.color = "#00ff00";
+                currentTargetNum++;
+                if(currentTargetNum > 9) {
+                    document.getElementById('puzzle-msg').innerText = "¡Matriz de seguridad desbloqueada!";
+                    setTimeout(() => nextScene(4), 1500);
+                }
+            } else {
+                tile.style.background = "rgba(255,0,0,0.3)";
+                setTimeout(() => { if(!tile.classList.contains('solved')) tile.style.background = "rgba(79,172,254,0.15)"; }, 300);
+            }
+        }
+
+        // FASE 4: Sliders de Frecuencia
+        function checkWaves() {
+            let v1 = document.getElementById('w-slide-1').value;
+            let v2 = document.getElementById('w-slide-2').value;
+            let v3 = document.getElementById('w-slide-3').value;
+            document.getElementById('w-val-1').innerText = v1;
+            document.getElementById('w-val-2').innerText = v2;
+            document.getElementById('w-val-3').innerText = v3;
             
             if(v1 == 100 && v2 == 100 && v3 == 100) {
-                document.getElementById('btn-sliders').disabled = false;
-                document.getElementById('btn-sliders').style.boxShadow = "0 0 20px #00ffcc";
-                document.getElementById('btn-sliders').innerText = "FRECUENCIA ESTABLE";
-            } else {
-                document.getElementById('btn-sliders').disabled = true;
-                document.getElementById('btn-sliders').style.boxShadow = "none";
-                document.getElementById('btn-sliders').innerText = "Sincronizar Frecuencia";
+                let btn = document.getElementById('btn-waves');
+                btn.disabled = false;
+                btn.style.boxShadow = "0 0 20px #00ff00";
             }
         }
 
@@ -341,31 +354,24 @@
         }
         function flashlightMove(e) {
             if(document.getElementById('scene-5').classList.contains('active')) {
-                const x = e.clientX;
-                const y = e.clientY;
-                document.getElementById('flashlight').style.background = `radial-gradient(circle 140px at ${x}px ${y}px, transparent 0%, rgba(0,0,0,0.98) 80%, black 100%)`;
+                document.getElementById('flashlight').style.background = `radial-gradient(circle 130px at ${e.clientX}px ${e.clientY}px, transparent 0%, rgba(0,0,0,0.98) 80%, black 100%)`;
             }
         }
         function igniteLight() {
             document.removeEventListener('mousemove', flashlightMove);
             document.getElementById('darkness-overlay').style.opacity = '0';
-            setTimeout(() => nextScene(6), 2000);
+            setTimeout(() => nextScene(6), 1800);
         }
 
-        // FASE 6: Memoria de Pétalos
-        const emojis = ['💖', '🎧', '🌸', '✨', '💖', '🎧', '🌸', '✨'];
-        let hasFlippedCard = false;
-        let lockBoard = false;
-        let firstCard, secondCard;
-        let matches = 0;
-
+        // FASE 6: Memoria
+        const emojis = ['🎮', '🎧', '❤️', '🌌', '🎮', '🎧', '❤️', '🌌'];
+        let hasFlippedCard = false, lockBoard = false, firstCard, secondCard, matches = 0;
         function initMemoryGame() {
             const board = document.getElementById('memory-board');
             board.innerHTML = '';
             matches = 0;
             emojis.sort(() => 0.5 - Math.random());
-            
-            emojis.forEach((emoji) => {
+            emojis.forEach(emoji => {
                 const card = document.createElement('div');
                 card.classList.add('memory-card');
                 card.dataset.emoji = emoji;
@@ -374,118 +380,79 @@
                 board.appendChild(card);
             });
         }
-
         function flipCard() {
-            if (lockBoard) return;
-            if (this === firstCard) return;
-
+            if (lockBoard || this === firstCard) return;
             this.classList.add('flipped');
-
-            if (!hasFlippedCard) {
-                hasFlippedCard = true;
-                firstCard = this;
-                return;
-            }
-
+            if (!hasFlippedCard) { hasFlippedCard = true; firstCard = this; return; }
             secondCard = this;
-            checkForMatch();
-        }
-
-        function checkForMatch() {
-            let isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
-            isMatch ? disableCards() : unflipCards();
-        }
-
-        function disableCards() {
-            firstCard.removeEventListener('click', flipCard);
-            secondCard.removeEventListener('click', flipCard);
-            firstCard.classList.add('matched');
-            secondCard.classList.add('matched');
-            resetBoard();
-            matches++;
-            if(matches === 4) {
-                setTimeout(() => nextScene(7), 1500);
+            if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+                firstCard.removeEventListener('click', flipCard);
+                secondCard.removeEventListener('click', flipCard);
+                firstCard.classList.add('matched');
+                secondCard.classList.add('matched');
+                [hasFlippedCard, lockBoard, firstCard, secondCard] = [false, false, null, null];
+                matches++;
+                if(matches === 4) setTimeout(() => nextScene(7), 1400);
+            } else {
+                lockBoard = true;
+                setTimeout(() => { firstCard.classList.remove('flipped'); secondCard.classList.remove('flipped'); [hasFlippedCard, lockBoard, firstCard, secondCard] = [false, false, null, null]; }, 900);
             }
         }
 
-        function unflipCards() {
-            lockBoard = true;
-            setTimeout(() => {
-                firstCard.classList.remove('flipped');
-                secondCard.classList.remove('flipped');
-                resetBoard();
-            }, 1000);
-        }
-
-        function resetBoard() {
-            [hasFlippedCard, lockBoard] = [false, false];
-            [firstCard, secondCard] = [null, null];
-        }
-
-        // FASE 7: Constelación
-        function wrongMove(el) {
-            el.style.background = "rgba(255,71,87,0.5)";
-            el.style.transform = "translateY(5px)";
-            setTimeout(() => { el.style.background = "rgba(255,255,255,0.1)"; el.style.transform = ""; }, 400);
-        }
-        function correctMove(el) {
-            el.style.background = "rgba(0,255,204,0.5)";
-            el.style.borderColor = "#00ffcc";
-            el.style.boxShadow = "0 0 40px #00ffcc";
-            document.getElementById('constellation-msg').innerText = "¡Órbita perfecta! La Reina comanda el sistema.";
-            setTimeout(() => nextScene(8), 2500);
-        }
-
-        // FASE 8: Quiz de los 3 Meses
-        function checkQuiz() {
-            let val = document.getElementById('quiz-ans').value;
-            if(val == "3") { // 3 MESES
-                document.getElementById('quiz-ans').style.borderBottomColor = '#00ffcc';
-                document.getElementById('quiz-ans').style.color = '#00ffcc';
-                document.getElementById('quiz-ans').disabled = true;
-                document.getElementById('quiz-error').style.color = '#00ffcc';
-                document.getElementById('quiz-error').innerText = "CRONOLOGÍA DE 3 MESES VERIFICADA.";
-                setTimeout(() => nextScene(9), 2000);
-            } else if(val.length > 0 && val != "3") {
-                document.getElementById('quiz-error').innerText = "El número de meses no coincide con el registro actual.";
+        // FASE 7: Nodos secuenciales (Nuevo Minijuego)
+        let currentNodeSeq = 1;
+        function activateNode(num) {
+            if(num === currentNodeSeq) {
+                let node = document.getElementById('node-' + num);
+                node.classList.add('active-node');
+                currentNodeSeq++;
+                if(currentNodeSeq > 3) {
+                    document.getElementById('node-msg').innerText = "¡Todos los canales enlazados con éxito!";
+                    setTimeout(() => nextScene(8), 1600);
+                }
+            } else {
+                document.getElementById('node-msg').innerText = "Secuencia incorrecta. Sigue el orden 1 -> 2 -> 3.";
+                setTimeout(() => {
+                    currentNodeSeq = 1;
+                    document.querySelectorAll('.node-circle').forEach(n => n.classList.remove('active-node'));
+                    document.getElementById('node-msg').innerText = "";
+                }, 1200);
             }
         }
 
-        // FASE 9: Recolección de 90 Días
-        let frags = 0;
-        let starInterval;
+        // FASE 8: Recolección de Fragmentos (15 meses/semanas del tercer mes)
+        let frags = 0, starInterval;
         function startCatch() {
             document.getElementById('catch-instructions').classList.add('hidden');
             document.getElementById('game-area').classList.remove('hidden');
-            starInterval = setInterval(spawnCollectible, 400);
+            starInterval = setInterval(spawnStar, 450);
         }
-        function spawnCollectible() {
-            if(frags >= 90) return;
+        function spawnStar() {
+            if(frags >= 15) return;
             let s = document.createElement('div');
-            s.className = 'collectible-heart';
-            s.innerText = ['💖', '✨', '🌸', '⭐'][Math.floor(Math.random()*4)];
+            s.className = 'catch-star';
+            s.innerText = '✨';
             s.style.left = Math.random() * 85 + 'vw';
-            let dur = Math.random() * 2.5 + 2;
+            let dur = Math.random() * 2 + 2;
             s.style.animationDuration = dur + 's';
-            
             s.onmousedown = () => {
                 s.remove();
                 frags++;
                 document.getElementById('fragments').innerText = frags;
-                if(frags >= 90) {
+                if(frags >= 15) {
                     clearInterval(starInterval);
-                    document.getElementById('catch-hud').innerText = "¡90 Días de Recuerdos Recolectados!";
-                    document.getElementById('catch-hud').style.color = "#00ffcc";
-                    document.querySelectorAll('.collectible-heart').forEach(el => el.remove());
-                    setTimeout(() => nextScene(10), 2500);
+                    document.getElementById('catch-hud').innerText = "¡3 Meses Recolectados con Éxito!";
+                    document.getElementById('catch-hud').style.color = "#00ff00";
+                    document.querySelectorAll('.catch-star').forEach(el => el.remove());
+                    setTimeout(() => nextScene(9), 2000);
                 }
             };
             document.getElementById('game-area').appendChild(s);
             setTimeout(() => { if(s.parentElement) s.remove(); }, dur * 1000);
         }
 
-        // FASE 10: Carta Final Exclusiva de 3 Meses
-        const finalLetter = `Mi amada Reina Blanca, Meyiroshita...\n\nSi has llegado hasta este último nivel, significa que has descifrado cada uno de los rincones de este nuevo programa que diseñé exclusivamente para ti. Deja que te diga algo: aunque solo hayan pasado tres meses desde que formalizamos nuestra historia, siento que te conozco de toda la vida y que cada segundo a tu lado vale oro.\n\nTres meses pueden parecer poco tiempo en la escala del universo, pero para mí han sido suficientes para darme cuenta de que cambiarías por completo mi manera de ver el mundo. Cada día de este trimestre ha tenido un destello especial gracias a ti. Desde nuestros mensajes de buenos días hasta esas desveladas platicando de todo y de nada, te has vuelto mi rutina favorita, mi notificación más esperada y mi paz en medio de cualquier caos.\n\nSé que a veces la distancia y las pantallas intentan ponernos las cosas difíciles, pero tú y yo sabemos perfectamente que ningún kilómetro logra apagar lo que sentimos. Cada llamada en la que escucho tu risa, cada nota de voz y cada momento compartido se quedan grabados en mi memoria como mis fragmentos favoritos. Me encanta jugar contigo, reírme de tus ocurrencias, apoyarte y saber que te tengo a ti como mi compañera de equipo en este juego llamado vida.\n\nEn este tercer mes quiero agradecerte por tu paciencia, por tu cariño incondicional, por aguantar mis locuras y por ser esa luz constante que siempre ilumina mis días grises. Eres una persona increíblemente hermosa por dentro y por fuera, y me siento sumamente afortunado de poder llamarte mi novia, mi reina, mi persona especial.\n\nEsta pequeña aplicación web 2D es solo una muestra de lo mucho que te adoro y de cómo cada línea de código que escribo lleva pedacitos de ti. Te prometo que voy a seguir esforzándome cada día para construir un futuro juntos, donde ya no tengamos que despedirnos detrás de un monitor, sino poder abrazarte muy fuerte sin que nada nos interrumpa.\n\nFelices 3 meses, mi niña hermosa. Gracias por este trimestre tan maravilloso, por tu amor y por hacer que mi mundo sea infinitamente mejor. Te amo con todo mi corazón, hoy, mañana y por mucho, mucho tiempo más.`;
+        // FASE 9: Carta Extendida Final
+        const finalLetter = `Mi amada Meyiroshira...\n\nSi has llegado hasta aquí completando cada uno de estos nuevos minijuegos y pruebas, es porque tu paciencia, tu inteligencia y tu cariño no tienen límites. Hoy celebramos algo muy especial: nuestros primeros tres meses juntos.\n\nTres meses que se dicen rápido, pero que en la práctica se han convertido en noventa días de risas incesantes, de complicidad absoluta, de llamadas nocturnas donde el tiempo vuela y de mensajes que logran alegrarme el día entero sin importar lo difícil que haya estado.\n\nQuería construir algo completamente diferente para este hito, algo que reflejara cuánto me importas y cuánto disfruto innovando para ti. Cada minijuego, cada código y cada pequeño detalle en este espacio digital están hechos con todo el esfuerzo y el cariño que hay en mi corazón, solo para verte sonreír.\n\nDesde el primer día en que cruzamos caminos, mi vida dio un giro hermoso. Me has demostrado que el cariño sincero, la lealtad y el apoyo incondicional existen. Has estado a mi lado en momentos complejos, escuchándome, dándome paz y recordándome por qué vale la pena esforzarse todos los días. Eres mi refugio favorito, la persona con la que quiero compartir mis mejores momentos y mi compañera ideal en cualquier partida o aventura.\n\nSé que tres meses son apenas el comienzo de una historia larguísima que nos queda por escribir. Me emociona pensar en todo lo que viviremos, en los retos que superaremos y en cada risa que aún nos falta por compartir.\n\nGracias por ser exactamente como eres, por tu dulzura, por tu forma de ver el mundo y por elegirme a mí para caminar de tu mano. Te amo con todo mi ser, hoy, mañana y siempre.\n\nY no te preocupes mi amor, si piensas que esto es lo único ve preparando tus experiencias de parkour pues aun falta algo que he preparado durante mucho esfuerzo y dedicación.`;
 
         let iFinal = 0;
         const textCont = document.getElementById('typewriter-text');
@@ -502,13 +469,9 @@
                     let char = finalLetter.charAt(iFinal);
                     spanFinal.innerHTML += (char === '\n') ? '<br>' : char;
                     iFinal++;
-                    
-                    let speed = Math.random() * 15 + 20;
-                    if(char === '.' || char === ',') speed = 250;
-                    
-                    const card = textCont.parentElement;
-                    card.scrollTop = card.scrollHeight;
-                    
+                    let speed = Math.random() * 12 + 18;
+                    if(char === '.' || char === ',') speed = 220;
+                    textCont.parentElement.scrollTop = textCont.parentElement.scrollHeight;
                     setTimeout(typeLetter, speed);
                 } else {
                     document.getElementById('btn-final').classList.remove('hidden');
@@ -519,35 +482,33 @@
 
         function explodeLove() {
             const btn = document.getElementById('btn-final');
-            btn.innerText = "¡TE AMO INFINITAMENTE, FELICES 3 MESES!";
-            btn.style.background = "linear-gradient(135deg, #ff4757, #ff69b4)";
-            btn.style.boxShadow = "0 0 80px rgba(255, 105, 180, 1)";
+            btn.innerText = "¡TE AMO CON TODO MI CORAZÓN, FELIZ 3ER MES!";
+            btn.style.background = "linear-gradient(135deg, #ff0844, #ffb199)";
+            btn.style.boxShadow = "0 0 70px rgba(255, 8, 68, 1)";
             btn.style.pointerEvents = "none";
-            btn.style.transform = "scale(1.05)";
             
-            for(let j=0; j<200; j++) {
+            for(let j=0; j<160; j++) {
                 setTimeout(() => {
                     let h = document.createElement('div');
-                    h.innerText = ["💖", "✨", "🌸", "👑", "💫", "🎧", "3️⃣"][Math.floor(Math.random()*7)];
+                    h.innerText = ["💖", "✨", "❤️", "🌌", "👑", "🥺", "🎮", "3️⃣"][Math.floor(Math.random()*8)];
                     h.style.position = "absolute";
-                    h.style.fontSize = (Math.random() * 45 + 20) + "px";
+                    h.style.fontSize = (Math.random() * 40 + 20) + "px";
                     h.style.left = "50vw";
-                    h.style.top = "85vh";
+                    h.style.top = "80vh";
                     h.style.zIndex = "100";
                     h.style.pointerEvents = "none";
                     h.style.transition = "all 3s cubic-bezier(0.25, 1, 0.5, 1)";
                     document.body.appendChild(h);
                     
                     setTimeout(() => {
-                        let x = (Math.random()-0.5)*220;
-                        let y = -(Math.random()*130 + 20);
-                        let rot = Math.random()*1080;
-                        h.style.transform = `translate(${x}vw, ${y}vh) scale(${Math.random()+0.6}) rotate(${rot}deg)`;
+                        let x = (Math.random()-0.5)*200;
+                        let y = -(Math.random()*120 + 20);
+                        let rot = Math.random()*720;
+                        h.style.transform = `translate(${x}vw, ${y}vh) scale(${Math.random()+0.5}) rotate(${rot}deg)`;
                         h.style.opacity = "0";
                     }, 50);
-                    
                     setTimeout(() => h.remove(), 3100);
-                }, j * 25);
+                }, j * 20);
             }
         }
     </script>
