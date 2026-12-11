@@ -54,7 +54,6 @@
             transition: background 0.6s ease;
         }
 
-        /* Barra superior de ambiente y progreso */
         .top-controls {
             width: 100%;
             max-width: 760px;
@@ -114,6 +113,22 @@
             position: relative;
             z-index: 10;
             transition: all 0.45s ease;
+        }
+
+        .container.collapsing {
+            animation: collapseDown 0.85s cubic-bezier(0.55, 0.05, 0.68, 0.53) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes collapseDown {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(95vh) scale(0.75) rotate(-4deg);
+            }
         }
 
         h1 {
@@ -249,7 +264,7 @@
             50% { opacity: 1; }
         }
 
-        /* Pestañas de navegación */
+        /* Pestañas */
         .nav-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -276,7 +291,6 @@
             border-color: transparent;
         }
 
-        /* Controles de lectura de carta */
         .letter-toolbar {
             display: flex;
             justify-content: space-between;
@@ -322,7 +336,6 @@
             border-radius: 999px;
         }
 
-        /* Regalos */
         .gifts-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -359,7 +372,6 @@
             margin-bottom: 16px;
         }
 
-        /* Cápsula del tiempo */
         .capsule-list {
             display: flex;
             flex-direction: column;
@@ -399,7 +411,6 @@
             display: block;
         }
 
-        /* Minijuego y máquina de deseos */
         .game-arena {
             position: relative;
             width: 100%;
@@ -446,7 +457,6 @@
             margin-bottom: 14px;
         }
 
-        /* Botones principales */
         .actions-row {
             display: flex;
             flex-wrap: wrap;
@@ -485,12 +495,100 @@
             cursor: pointer;
         }
 
+        /* Escena de 6 estrellas subiendo, girando 5s y explotando */
+        #star-sequence {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(36, 11, 54, 0.92), rgba(6, 2, 10, 0.97));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 60;
+            overflow: hidden;
+        }
+
+        .seq-caption {
+            position: relative;
+            z-index: 65;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 800;
+            color: var(--accent-light);
+            text-shadow: 0 0 15px rgba(255, 179, 193, 0.5);
+            margin-top: 190px;
+            padding: 0 16px;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: riseAndSpin 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes riseAndSpin {
+            0% {
+                transform: translateY(85vh) scale(0.5) rotate(0deg);
+                opacity: 0.2;
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(140deg);
+            }
+            65% {
+                transform: translateY(0) scale(1.12) rotate(900deg);
+            }
+            92% {
+                transform: translateY(0) scale(1.35) rotate(2300deg);
+                filter: drop-shadow(0 0 28px #ffe066);
+            }
+            100% {
+                transform: translateY(0) scale(2.4) rotate(2880deg);
+                opacity: 0;
+            }
+        }
+
+        .secret-star {
+            position: absolute;
+            font-size: 2.3rem;
+            filter: drop-shadow(0 0 14px #ffd166);
+            transform: rotate(var(--angle)) translateY(-88px) rotate(calc(-1 * var(--angle)));
+        }
+
+        .star-label {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 2px 6px;
+            border-radius: 999px;
+            white-space: nowrap;
+            color: #ffe5ec;
+        }
+
         /* GRAN FINAL GIGANTE */
         #stage-finale {
             max-width: 860px;
             padding: clamp(28px, 5vw, 52px) clamp(18px, 4vw, 36px);
-            background: radial-gradient(circle at center, rgba(255, 117, 143, 0.2), rgba(15, 7, 28, 0.88));
+            background: radial-gradient(circle at center, rgba(255, 117, 143, 0.22), rgba(15, 7, 28, 0.9));
             border: 2px solid var(--accent-light);
+            animation: revealMega 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+        }
+
+        @keyframes revealMega {
+            0% {
+                opacity: 0;
+                transform: scale(0.55);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .mega-title {
@@ -505,7 +603,6 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: shineText 3.5s linear infinite, gentleBeat 2.4s ease-in-out infinite;
-            text-shadow: 0 0 30px rgba(255, 158, 181, 0.35);
         }
 
         @keyframes shineText {
@@ -534,13 +631,31 @@
             margin-top: 8px;
         }
 
-        /* Partículas y burbujas flotantes */
+        /* Confeti y partículas */
         .particle {
             position: fixed;
             pointer-events: none;
-            font-size: 22px;
             animation: floatUp 3.6s linear forwards;
-            z-index: 5;
+            z-index: 55;
+        }
+
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 3px;
+            animation: confettiFall linear forwards;
+            z-index: 62;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(108vh) rotate(720deg) scale(0.9);
+                opacity: 0.85;
+            }
         }
 
         @keyframes floatUp {
@@ -560,7 +675,7 @@
             transform: translate(-50%, -50%);
             animation: popFade 1.5s ease forwards;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-            z-index: 40;
+            z-index: 70;
             white-space: nowrap;
         }
 
@@ -601,9 +716,8 @@
 </head>
 <body>
 
-    <!-- Barra superior: progreso y cambio de ambiente -->
     <div class="top-controls">
-        <div id="progress-pill" class="progress-pill">✨ Sorpresas exploradas: 1/6</div>
+        <div id="progress-pill" class="progress-pill">✨ Secretos encontrados: 1/6</div>
         <div class="theme-switcher">
             <button class="theme-btn" onclick="setTheme('default')">🌌 Noche</button>
             <button class="theme-btn" onclick="setTheme('sunset')">🌅 Atardecer</button>
@@ -645,7 +759,6 @@
             <button id="tab-game" class="tab-btn" onclick="switchView('game')">🎮 Mini-juego</button>
         </div>
 
-        <!-- Vista 1: Carta Gigante con tamaño ajustable -->
         <div id="view-letter">
             <div class="letter-toolbar">
                 <span>Desliza para leer completa</span>
@@ -669,7 +782,6 @@
             </div>
         </div>
 
-        <!-- Vista 2: Tres Cajas de Regalo -->
         <div id="view-gifts" class="hidden">
             <div class="gifts-grid">
                 <div class="gift-card" onclick="showGift('ser')">
@@ -692,7 +804,6 @@
             </div>
         </div>
 
-        <!-- Vista 3: Cápsula del Tiempo -->
         <div id="view-capsule" class="hidden">
             <p style="font-size:0.93rem;">Toca cada pregunta de tu cumpleaños para abrir una nota dedicada a ti:</p>
             <div class="capsule-list">
@@ -711,7 +822,6 @@
             </div>
         </div>
 
-        <!-- Vista 4: Mini-juego + Máquina de deseos -->
         <div id="view-game" class="hidden">
             <div id="game-arena" class="game-arena">
                 <div class="game-hud">
@@ -733,11 +843,23 @@
             </div>
         </div>
 
-        <!-- Acciones inferiores fijas -->
         <div class="actions-row">
-            <button class="btn-main" onclick="openGrandFinale()">🎆 Ver el Gran Final Gigante 🎆</button>
-            <button class="btn-secondary" onclick="burstCelebration(35)">🎉 Más confeti</button>
+            <button class="btn-main" onclick="triggerCollapseAndStars()">🎆 Ver el Gran Final Gigante 🎆</button>
+            <button class="btn-secondary" onclick="launchConfetti(45)">🎉 Más confeti</button>
         </div>
+    </div>
+
+    <!-- SECUENCIA: 6 ESTRELLAS SUBEN, GIRAN 5 SEGUNDOS Y EXPLOTAN -->
+    <div id="star-sequence" class="hidden">
+        <div id="orbit-ring" class="orbit-ring">
+            <div class="secret-star" style="--angle: 0deg;">⭐<span class="star-label">1. Vela</span></div>
+            <div class="secret-star" style="--angle: 60deg;">🌟<span class="star-label">2. Carta</span></div>
+            <div class="secret-star" style="--angle: 120deg;">✨<span class="star-label">3. Regalos</span></div>
+            <div class="secret-star" style="--angle: 180deg;">💫<span class="star-label">4. Cápsula</span></div>
+            <div class="secret-star" style="--angle: 240deg;">🌠<span class="star-label">5. Juego</span></div>
+            <div class="secret-star" style="--angle: 300deg;">👑<span class="star-label">6. Deseo</span></div>
+        </div>
+        <div class="seq-caption">✨ Reunimos tus 6 estrellas secretas... ¡prepárate! ✨</div>
     </div>
 
     <!-- FASE 3: GRAN FINAL GIGANTE -->
@@ -757,9 +879,9 @@
         </div>
 
         <div class="actions-row">
-            <button class="btn-main" onclick="burstCelebration(55)">🎆 ¡Lluvia gigante de cumpleaños! 🎆</button>
+            <button class="btn-main" onclick="launchConfetti(90)">🎆 ¡Explosión gigante de confeti! 🎆</button>
+            <button class="btn-secondary" onclick="triggerCollapseAndStars()">⭐ Repetir explosión de estrellas</button>
             <button class="btn-secondary" onclick="backToMain()">💌 Volver a la carta</button>
-            <button class="btn-secondary" onclick="replayCake()">🕯️ Volver al pastel</button>
         </div>
     </div>
 
@@ -770,11 +892,12 @@
         let gameScore = 0;
         let gameTimer = null;
         let finaleLoop = null;
+        let sequenceTimeout = null;
         const unlockedSections = new Set(['pastel']);
 
         function markProgress(sectionName) {
             unlockedSections.add(sectionName);
-            document.getElementById('progress-pill').innerText = `✨ Sorpresas exploradas: ${unlockedSections.size}/6`;
+            document.getElementById('progress-pill').innerText = `✨ Secretos encontrados: ${unlockedSections.size}/6`;
         }
 
         function setTheme(theme) {
@@ -809,23 +932,13 @@
             if (blown) return;
             blown = true;
             document.getElementById('flame').classList.add('out');
-            burstCelebration(50);
+            launchConfetti(60);
             markProgress('carta');
 
             setTimeout(() => {
                 document.getElementById('stage-cake').classList.add('hidden');
                 document.getElementById('stage-main').classList.remove('hidden');
             }, 1100);
-        }
-
-        function replayCake() {
-            blown = false;
-            stopFinaleLoop();
-            stopMiniGame();
-            document.getElementById('stage-main').classList.add('hidden');
-            document.getElementById('stage-finale').classList.add('hidden');
-            document.getElementById('stage-cake').classList.remove('hidden');
-            document.getElementById('flame').classList.remove('out');
         }
 
         function switchView(view) {
@@ -869,7 +982,7 @@
         function showGift(key) {
             const data = giftTexts[key];
             document.getElementById('gift-output').innerHTML = `<h2>${data.title}</h2><p style="margin-bottom:0;">${data.body}</p>`;
-            burstCelebration(14);
+            launchConfetti(20);
         }
 
         function toggleCapsule(el) {
@@ -886,10 +999,11 @@
 
         function nextWish() {
             wishCount++;
+            markProgress('deseo');
             const phrase = wishesList[Math.floor(Math.random() * wishesList.length)];
             document.getElementById('wish-text').innerText = phrase;
             document.getElementById('wish-counter').innerText = `Deseos lanzados: ${wishCount}`;
-            burstCelebration(16);
+            launchConfetti(22);
         }
 
         function startMiniGame() {
@@ -929,7 +1043,7 @@
                         stopMiniGame();
                         document.getElementById('game-status').innerText = '🎉 ¡Reto completado, princesa!';
                         document.getElementById('wish-text').innerText = '🏆 ¡Ganaste! Tu premio es un año entero lleno de amor, abrazos y sueños cumplidos 💖';
-                        burstCelebration(45);
+                        launchConfetti(65);
                     }
                 };
             }, 650);
@@ -942,23 +1056,49 @@
             }
         }
 
-        function openGrandFinale() {
+        function triggerCollapseAndStars() {
             stopMiniGame();
-            markProgress('gran-final');
-            document.getElementById('stage-main').classList.add('hidden');
-            document.getElementById('stage-finale').classList.remove('hidden');
-            burstCelebration(60);
-
             stopFinaleLoop();
-            finaleLoop = setInterval(() => {
-                burstCelebration(10);
-            }, 2600);
+            if (sequenceTimeout) clearTimeout(sequenceTimeout);
+
+            markProgress('final');
+            const mainCard = document.getElementById('stage-main');
+            const finaleCard = document.getElementById('stage-finale');
+            const seqOverlay = document.getElementById('star-sequence');
+            const orbitRing = document.getElementById('orbit-ring');
+
+            finaleCard.classList.add('hidden');
+            mainCard.classList.remove('hidden');
+            mainCard.classList.add('collapsing');
+
+            // Reiniciar animación de las 6 estrellas (5 segundos)
+            seqOverlay.classList.remove('hidden');
+            orbitRing.style.animation = 'none';
+            void orbitRing.offsetWidth;
+            orbitRing.style.animation = 'riseAndSpin 5s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+
+            sequenceTimeout = setTimeout(() => {
+                mainCard.classList.add('hidden');
+                mainCard.classList.remove('collapsing');
+                seqOverlay.classList.add('hidden');
+                finaleCard.classList.remove('hidden');
+
+                // Explosión de mucho confeti y emojis al abrir el mensaje gigante
+                launchConfetti(140);
+                finaleLoop = setInterval(() => {
+                    launchConfetti(28);
+                }, 2200);
+            }, 5000);
         }
 
         function backToMain() {
             stopFinaleLoop();
+            if (sequenceTimeout) clearTimeout(sequenceTimeout);
+            document.getElementById('star-sequence').classList.add('hidden');
             document.getElementById('stage-finale').classList.add('hidden');
-            document.getElementById('stage-main').classList.remove('hidden');
+            const mainCard = document.getElementById('stage-main');
+            mainCard.classList.remove('collapsing');
+            mainCard.classList.remove('hidden');
             switchView('letter');
         }
 
@@ -978,18 +1118,33 @@
             });
         }
 
-        function burstCelebration(amount = 40) {
-            const emojis = ['🎂', '✨', '💖', '🎉', '🎈', '👑', '🌸', '❤️'];
+        function launchConfetti(amount = 65) {
+            const colors = ['#ff4d6d', '#ff9eb5', '#ffe066', '#72efdd', '#c77dff', '#ffffff', '#ff9e7d'];
+            const emojis = ['🎂', '✨', '💖', '🎉', '🎈', '👑', '🌸', '⭐'];
+
             for (let i = 0; i < amount; i++) {
                 setTimeout(() => {
-                    const p = document.createElement('div');
-                    p.className = 'particle';
-                    p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-                    p.style.left = Math.random() * 94 + 'vw';
-                    p.style.animationDuration = (Math.random() * 2 + 2.2) + 's';
-                    document.body.appendChild(p);
-                    setTimeout(() => p.remove(), 4200);
-                }, i * 32);
+                    if (i % 3 === 0) {
+                        const p = document.createElement('div');
+                        p.className = 'particle';
+                        p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                        p.style.left = Math.random() * 95 + 'vw';
+                        p.style.fontSize = (Math.random() * 10 + 18) + 'px';
+                        p.style.animationDuration = (Math.random() * 1.8 + 2.2) + 's';
+                        document.body.appendChild(p);
+                        setTimeout(() => p.remove(), 4200);
+                    } else {
+                        const c = document.createElement('div');
+                        c.className = 'confetti-piece';
+                        c.style.left = Math.random() * 98 + 'vw';
+                        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        c.style.width = (Math.random() * 8 + 7) + 'px';
+                        c.style.height = (Math.random() * 12 + 8) + 'px';
+                        c.style.animationDuration = (Math.random() * 2.1 + 1.9) + 's';
+                        document.body.appendChild(c);
+                        setTimeout(() => c.remove(), 4200);
+                    }
+                }, i * 18);
             }
         }
 
@@ -1018,6 +1173,10 @@
             bubble.style.top = e.clientY + 'px';
             document.body.appendChild(bubble);
             setTimeout(() => bubble.remove(), 1500);
+
+            if (!document.getElementById('stage-finale').classList.contains('hidden')) {
+                launchConfetti(14);
+            }
         });
     </script>
 </body>
